@@ -125,6 +125,46 @@ Estabelecer uma comparação quantitativa e qualitativa do processo de desenvolv
 | **Nota de Usabilidade (DX)**                | Avaliação pessoal do desenvolvedor sobre a facilidade de uso e a experiência geral.      | Nota 0-10 (ou Escala Likert)       |
 | **Dificuldades Reportadas**                 | Problemas e obstáculos mencionados ativamente pelo desenvolvedor durante a tarefa.       | Contagem                           |
 
+## Variáveis do Estudo
+
+| Variável                 | Tipo         | Descrição                    | Forma de Medição               |
+| ------------------------ | ------------ | ---------------------------- | ------------------------------ |
+| Framework                | Independente | Tecnologia utilizada         | React / Vue / Angular          |
+| Tempo de Desenvolvimento | Dependente   | Mede produtividade em tempo  | Cronometragem total por tarefa |
+| LOC                      | Dependente   | Linhas efetivas de código    | Contagem automática            |
+| Erros                    | Dependente   | Falhas encontradas           | Alertas, falhas e linter       |
+| Complexidade Ciclomática | Dependente   | Profundidade de fluxo lógico | Ferramentas estáticas          |
+| Duplicação de Código     | Dependente   | Código repetido (%)          | SonarQube / análise estática   |
+| Nota DX                  | Dependente   | Experiência subjetiva        | Escala Likert (0–10)           |
+
+## Fatores, Tratamentos e Combinações
+
+### Fatores
+
+| Fator                   | Descrição                         |
+| ----------------------- | --------------------------------- |
+| Framework               | Tecnologia usada no front-end     |
+| Tipo de Tarefa          | Nível progressivo de complexidade |
+| Perfil do Desenvolvedor | Mesmo nível de proficiência base  |
+
+### Tratamentos
+
+| Fator         | Tratamentos Aplicados                                  |
+| ------------- | ------------------------------------------------------ |
+| Framework     | React · Vue · Angular                                  |
+| Tarefa        | Estática · CRUD simples · CRUD com API · Estado Global |
+| Desenvolvedor | 1 desenvolvedor treinado igualmente para todos         |
+
+### Combinação Experimental
+
+| Framework | Tarefa    | Execução |
+| --------- | --------- | -------- |
+| React     | 4 tarefas | R1–R4    |
+| Vue       | 4 tarefas | V1–V4    |
+| Angular   | 4 tarefas | A1–A4    |
+
+Total: **12 execuções controladas**
+
 ## Contribuições Esperadas
 
 - **Científica:** Fornecer um estudo empírico e replicável que quantifica as diferenças entre frameworks em aspectos de produtividade e qualidade de código, servindo como base para futuras pesquisas em Engenharia de Software.
