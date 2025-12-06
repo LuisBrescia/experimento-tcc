@@ -165,6 +165,13 @@ Estabelecer uma comparação quantitativa e qualitativa do processo de desenvolv
 
 Total: **12 execuções controladas**
 
+## Fluxograma do Experimento e Procedimento Metodológico
+
+Para garantir reprodutibilidade e rastreabilidade experimental, o fluxo operacional do estudo segue etapas claramente definidas, desde o planejamento até a publicação dos resultados.
+Este fluxograma descreve a sequência metodológica adotada, incluindo instrumentos, coletas, participantes, métricas, variáveis analisadas e responsáveis (stakeholders).
+
+![Fluxograma do Experimento](fluxograma.svg)
+
 ## Contribuições Esperadas
 
 - **Científica:** Fornecer um estudo empírico e replicável que quantifica as diferenças entre frameworks em aspectos de produtividade e qualidade de código, servindo como base para futuras pesquisas em Engenharia de Software.

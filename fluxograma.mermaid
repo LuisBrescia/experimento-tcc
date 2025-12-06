@@ -1,0 +1,23 @@
+flowchart TD
+
+A[Definição do Escopo do Experimento] --> B[Seleção dos Frameworks JavaScript: React, Vue, Angular]
+A --> C[Delimitação das Tarefas Padrão: CRUD, API call, roteamento, estado]
+
+B --> D[Seleção dos Participantes com experiência equivalente]
+C --> D
+D --> E[Preparação do Ambiente: Node, dependências, SonarQube, linters]
+
+E --> F[Entrega do Guia de Implementação com instruções padronizadas]
+F --> G[Execução das tarefas nos três frameworks com cronometragem]
+G --> H[Registro das métricas: tempo, LOC, erros, complexidade]
+
+H --> I[Análise estática do código com SonarQube e linters]
+I --> J[Aplicação da survey de experiência: SUS, Likert, NASA-TLX]
+
+J --> K[Consolidação dos dados coletados]
+K --> L[Comparação entre frameworks: produtividade, qualidade, DX]
+
+L --> M[Interpretação dos resultados com análise estatística]
+M --> N[Produção do Relatório Final em .md e PDF]
+
+N --> O[Publicação no GitHub e reprodutibilidade do experimento]
