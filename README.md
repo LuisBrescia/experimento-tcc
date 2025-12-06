@@ -1,14 +1,37 @@
-# Proposta de TCC: Avaliação de Produtividade entre Frameworks JavaScript
+# Proposta de TCC – Benchmark de frameworks JavaScript
 
-## Escopo do Projeto
+| Item                       | Informação                                                                                                |
+| -------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Título Provisório          | **Avaliação de Produtividade entre Frameworks JavaScript: Um Estudo Empírico Quantitativo e Qualitativo** |
+| Autor                      | _Luís Felipe Teixeira Dias Brescia_                                                                       |
+| Curso                      | _Engenharia de Software_                                                                                  |
+| Instituição                | _Pontíficia Universiade Católica de Minas Gerais_                                                         |
+| Orientador(a)              | _Danilo de Quadros Maia Filho_                                                                            |
+| Data Prevista de Conclusão | _[12/2025]_                                                                                               |
+| Natureza do Trabalho       | Trabalho de Conclusão de Curso (TCC)                                                                      |
+
+## Contexto
+
+O ecossistema JavaScript tornou-se um dos mais expressivos e dinâmicos do desenvolvimento web moderno. Atualmente, existe uma grande variedade de frameworks e bibliotecas dedicadas a resolver problemas semelhantes com abordagens diferentes — React, Vue.js, Angular, Svelte, entre outros. Essa diversidade trouxe versatilidade ao mercado, mas também gerou um ambiente altamente polarizado, onde comunidades e preferências ideológicas frequentemente influenciam decisões técnicas.
+
+Discussões sobre “qual framework é melhor” são comuns, mas raramente baseadas em medições reais e comparativas. Na prática, muitos materiais se limitam a exemplos simples e análises superficiais, tornando o processo decisório mais dependente de popularidade, boca a boca ou percepção subjetiva do que de dados concretos. Esse cenário se torna ainda mais crítico quando escolhas tecnológicas são tomadas por pessoas sem experiência com desenvolvimento, resultando em decisões arriscadas para projetos de médio e longo prazo.
+
+## Problema
+
+Embora existam análises comparativas e vídeos ilustrativos — como o popular _"I built the same app 10 times // Which JS Framework is best?"_ (Fireship), a maioria deles carece de profundidade metodológica. Falta no meio acadêmico e profissional **um benchmark estruturado, sistemático e replicável** que avalie produtividade, curva de aprendizado e qualidade de código gerado em diferentes frameworks JavaScript.
+
+Sem métricas reais, a decisão sobre qual framework utilizar tende a ser:
+
+- baseada em hype e marketing;
+- guiada por opinião e fanbase;
+- determinada por familiaridade e não por adequação técnica;
+- adotada por influência e não por evidência.
+
+Portanto, existe uma lacuna clara: **não há uma comparação científica robusta, com dados mensuráveis e repetíveis, que permita afirmar qual framework entrega maior produtividade em determinado contexto.**
 
 ### Tema
 
 Avaliação comparativa empírica de produtividade, qualidade de código e curva de aprendizado entre os principais frameworks front-end JavaScript modernos (e.g., React, Vue.js, Angular).
-
-### Problema
-
-A escolha de frameworks em desenvolvimento front-end é frequentemente guiada pela popularidade (hype) e pela demanda do mercado, em detrimento de uma análise técnica aprofundada de produtividade real, manutenibilidade e eficiência do desenvolvimento em projetos com escopo definido.
 
 ### Hipótese
 
@@ -25,28 +48,67 @@ Estabelecer uma comparação quantitativa e qualitativa do processo de desenvolv
 3.  **Identificar e Quantificar Code Smells:** Aplicar ferramentas de linting e análise de qualidade de código para detectar e contar a ocorrência de code smells comuns no desenvolvimento front-end.
 4.  **Comparar a Curva de Aprendizado e a Experiência do Desenvolvedor (DX):** Aplicar questionários padronizados (surveys) e registrar o desempenho de desenvolvedores iniciantes no framework durante a execução das tarefas.
 
----
-
 # Modelo GQM (Goal-Question-Metric)
 
-| Objetivo (Goal)                                       | Perguntas (Question)                                                  | Métricas (Metric)                                                                           |
-| :---------------------------------------------------- | :-------------------------------------------------------------------- | :------------------------------------------------------------------------------------------ |
-| **1. Medir Produtividade de Implementação**           | 1.1 Quanto tempo é despendido na implementação da tarefa?             | Tempo Total de Implementação (min), Tempo de Debug (min)                                    |
-|                                                       | 1.2 Qual a economia ou dispêndio de código para realizar a tarefa?    | LOC (Lines of Code), Funções Criadas (Contagem)                                             |
-|                                                       | 1.3 Quão custosa é a correção de erros na execução?                   | Total de Erros Reportados (Contagem), Tempo de Correção (min)                               |
-| **2. Avaliar Legibilidade e Complexidade Estrutural** | 2.1 Quão difícil é a compreensão do código gerado por um terceiro?    | Índice de Legibilidade/Manutenibilidade (Pontuação), Métrica de Aninhamento (Nesting Depth) |
-|                                                       | 2.2 Quão grande é a dependência de pacotes externos?                  | Contagem de Dependências Externas, Peso Total das Dependências (KB/MB)                      |
-|                                                       | 2.3 Quão aderente o código está aos padrões idiomáticos do framework? | Aderência ao Estilo (Linting Score), Violações de Estilo (Contagem)                         |
-| **3. Identificar e Quantificar Code Smells**          | 3.1 Qual o grau de repetição lógica no código?                        | Percentual de Duplicação de Código (%)                                                      |
-|                                                       | 3.2 Qual a complexidade das unidades de código (componentes/funções)? | Complexidade Ciclomática Média, Funções Acima do Limite (Contagem)                          |
-|                                                       | 3.3 O código apresenta acoplamento excessivo ou baixa coesão?         | Coesão e Acoplamento (Metrics Score)                                                        |
-| **4. Comparar Curva de Aprendizado e DX**             | 4.1 Qual o tempo inicial para alcançar a proficiência mínima?         | Tempo para Completar Tarefa Inicial (min), Dúvidas Registradas (Contagem)                   |
-|                                                       | 4.2 Qual o custo inicial de adaptação e resolução de problemas?       | Erros Iniciais Críticos (Contagem), Tempo de Busca de Solução (Help Seeking Time - min)     |
-|                                                       | 4.3 Qual a avaliação subjetiva da experiência de desenvolvimento?     | Nota de Usabilidade (0-10), Dificuldades Reportadas (Contagem/Qualitativa)                  |
+### 1. Medir Produtividade de Implementação
 
----
+- **Pergunta 1.1:** Quanto tempo é despendido na implementação da tarefa?
+  - **Métricas:**
+    - Tempo Total de Implementação (min)
+    - Tempo de Debug (min)
+- **Pergunta 1.2:** Qual a economia ou dispêndio de código para realizar a tarefa?
+  - **Métricas:**
+    - LOC (Lines of Code)
+    - Funções Criadas (Contagem)
+- **Pergunta 1.3:** Quão custosa é a correção de erros na execução?
+  - **Métricas:**
+    - Total de Erros Reportados (Contagem)
+    - Tempo de Correção (min)
 
-# Tabela de Métricas Detalhada
+## 2. Avaliar Legibilidade e Complexidade Estrutural
+
+- **Pergunta 2.1:** Quão difícil é a compreensão do código gerado por um terceiro?
+  - **Métricas:**
+    - Índice de Legibilidade/Manutenibilidade (Pontuação)
+    - Métrica de Aninhamento (Nesting Depth)
+- **Pergunta 2.2:** Quão grande é a dependência de pacotes externos?
+  - **Métricas:**
+    - Contagem de Dependências Externas
+    - Peso Total das Dependências (KB/MB)
+- **Pergunta 2.3:** Quão aderente o código está aos padrões idiomáticos do framework?
+  - **Métricas:**
+    - Aderência ao Estilo (Linting Score)
+    - Violações de Estilo (Contagem)
+
+## 3. Identificar e Quantificar Code Smells
+
+- **Pergunta 3.1:** Qual o grau de repetição lógica no código?
+  - **Métricas:**
+    - Percentual de Duplicação de Código (%)
+- **Pergunta 3.2:** Qual a complexidade das unidades de código (componentes/funções)?
+  - **Métricas:**
+    - Complexidade Ciclomática Média
+    - Funções Acima do Limite (Contagem)
+- **Pergunta 3.3:** O código apresenta acoplamento excessivo ou baixa coesão?
+  - **Métricas:**
+    - Coesão e Acoplamento (Metrics Score)
+
+## 4. Comparar Curva de Aprendizado e DX (Developer Experience)
+
+- **Pergunta 4.1:** Qual o tempo inicial para alcançar a proficiência mínima?
+  - **Métricas:**
+    - Tempo para Completar Tarefa Inicial (min)
+    - Dúvidas Registradas (Contagem)
+- **Pergunta 4.2:** Qual o custo inicial de adaptação e resolução de problemas?
+  - **Métricas:**
+    - Erros Iniciais Críticos (Contagem)
+    - Tempo de Busca de Solução (Help Seeking Time - min)
+- **Pergunta 4.3:** Qual a avaliação subjetiva da experiência de desenvolvimento?
+  - **Métricas:**
+    - Nota de Usabilidade (0-10)
+    - Dificuldades Reportadas (Contagem/Qualitativa)
+
+## Tabela de Métricas Detalhada
 
 | Métrica                                     | Descrição                                                                                | Unidade de Medida                  |
 | :------------------------------------------ | :--------------------------------------------------------------------------------------- | :--------------------------------- |
@@ -63,9 +125,8 @@ Estabelecer uma comparação quantitativa e qualitativa do processo de desenvolv
 | **Nota de Usabilidade (DX)**                | Avaliação pessoal do desenvolvedor sobre a facilidade de uso e a experiência geral.      | Nota 0-10 (ou Escala Likert)       |
 | **Dificuldades Reportadas**                 | Problemas e obstáculos mencionados ativamente pelo desenvolvedor durante a tarefa.       | Contagem                           |
 
----
-
 ## Contribuições Esperadas
 
-- **Contribuição Científica:** Fornecer um estudo empírico e replicável que quantifica as diferenças entre frameworks em aspectos de produtividade e qualidade de código, servindo como base para futuras pesquisas em Engenharia de Software.
-- **Contribuição Prática:** Oferecer um guia técnico baseado em dados para auxiliar líderes de projeto e arquitetos de software na tomada de decisão sobre a escolha de frameworks, indo além da popularidade.
+- **Científica:** Fornecer um estudo empírico e replicável que quantifica as diferenças entre frameworks em aspectos de produtividade e qualidade de código, servindo como base para futuras pesquisas em Engenharia de Software.
+- **Prática:** Oferecer um guia técnico baseado em dados para auxiliar líderes de projeto e arquitetos de software na tomada de decisão sobre a escolha de frameworks, indo além da popularidade.
+- **Acadêmica:** avanço na discussão sobre produtividade e engenharia de software front-end.
