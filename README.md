@@ -172,6 +172,60 @@ Este fluxograma descreve a sequência metodológica adotada, incluindo instrumen
 
 ![Fluxograma do Experimento](fluxograma.svg)
 
+## Ameaças à Validade do Experimento
+
+### 1. Validade Interna
+
+Refere-se à garantia de que as diferenças observadas são causadas exclusivamente pelos frameworks selecionados.
+
+**Riscos identificados:**
+
+- Proficiência desigual dos participantes por familiaridade prévia com algum framework
+- Diferenças no tempo de estudo/treinamento antes da execução
+- Ambiente de execução pode influenciar produtividade (máquina, IDE, extensões)
+
+**Mitigação:**
+Treinamento nivelado, orientação padronizada, ambiente controlado e checklist antes da coleta.
+
+### 2. Validade Externa
+
+Relação entre o experimento e sua capacidade de generalização para o mundo real.
+
+**Riscos identificados:**
+
+- Tarefas propostas podem não representar cenários reais de produção
+- Frameworks escolhidos podem não refletir todo o ecossistema JS
+- Número reduzido de participantes reduz força estatística da generalização
+
+**Mitigação:**
+Tarefas com maior complexidade, frameworks amplamente utilizados, recrutamento de mais participantes.
+
+### 3. Validade de Construção
+
+Confiabilidade das métricas escolhidas para mensurar produtividade, qualidade e DX.
+
+**Riscos identificados:**
+
+- LOC pode não refletir esforço cognitivo real
+- SonarQube pode ignorar nuances semânticas da qualidade do código
+- Questionários subjetivos podem introduzir vieses cognitivos
+
+**Mitigação:**
+Múltiplas métricas trianguladas — quantitativas + qualitativas + self-report.
+
+### 4. Validade de Conclusão
+
+Relaciona-se a quão sólidas são as inferências estatísticas feitas a partir dos dados.
+
+**Riscos identificados:**
+
+- Amostra pequena → baixo poder estatístico
+- Variabilidade alta entre participantes
+- Falta de testes estatísticos adequados
+
+**Mitigação:**
+Uso de testes estatísticos paramétricos/ não paramétricos, IC95%, análise de variância.
+
 ## Contribuições Esperadas
 
 - **Científica:** Fornecer um estudo empírico e replicável que quantifica as diferenças entre frameworks em aspectos de produtividade e qualidade de código, servindo como base para futuras pesquisas em Engenharia de Software.
