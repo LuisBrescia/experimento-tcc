@@ -111,6 +111,25 @@ As questões de pesquisa foram organizadas em três dimensões: **produtividade*
 - **Q11**: Qual framework gera menor frustração cognitiva durante a resolução das tarefas?
 - **Q12**: Há diferença significativa na experiência geral do desenvolvedor entre os frameworks avaliados?
 
+### Tabela de Métricas Detalhada
+
+| Métrica                      | Descrição                                | Unidade             |
+| ---------------------------- | ---------------------------------------- | ------------------- |
+| Tempo total de implementação | Tempo total para concluir a tarefa       | Minutos             |
+| Tempo por etapa              | Tempo gasto em cada etapa da tarefa      | Minutos             |
+| Variação do tempo            | Variabilidade entre participantes        | Desvio padrão (min) |
+| Frequência de boilerplate    | Ocorrência de código repetitivo          | Contagem            |
+| Linhas de código (LOC)       | Total de linhas efetivas de código       | Linhas              |
+| Número de arquivos           | Total de arquivos ou componentes criados | Contagem            |
+| Complexidade estrutural      | Complexidade medida por análise estática | Pontuação           |
+| Code smells                  | Problemas de qualidade identificados     | Contagem            |
+| Duplicação de código         | Percentual de código duplicado           | Percentual (%)      |
+| Índice de manutenibilidade   | Indicador agregado de manutenibilidade   | Pontuação           |
+| Facilidade de uso percebida  | Avaliação subjetiva de facilidade        | Escala Likert       |
+| Clareza conceitual percebida | Avaliação da organização conceitual      | Escala Likert       |
+| Esforço mental percebido     | Avaliação de esforço cognitivo           | Escala Likert       |
+| Satisfação geral (DX)        | Avaliação global da experiência          | Escala Likert       |
+
 ## 3.4 Métricas associadas (GQM)
 
 As questões de pesquisa são operacionalizadas por meio de métricas quantitativas e qualitativas, alinhadas ao paradigma Goal–Question–Metric (GQM), de modo a permitir análise objetiva, comparável e replicável.
@@ -145,31 +164,86 @@ Relacionadas às questões **Q9, Q10, Q11 e Q12**:
 - Nível de esforço mental percebido
 - Satisfação geral com o processo de desenvolvimento
 
+### Tabelas de métricas
+
+| Métrica                      | Descrição                                                         | Unidade             |
+| ---------------------------- | ----------------------------------------------------------------- | ------------------- |
+| Tempo total de implementação | Tempo total para concluir a tarefa                                | Minutos             |
+| Tempo por etapa              | Tempo gasto em cada etapa da tarefa                               | Minutos             |
+| Variação do tempo            | Variabilidade entre participantes (estabilidade da produtividade) | Desvio padrão (min) |
+| Frequência de boilerplate    | Ocorrência de código repetitivo ou estruturas obrigatórias        | Contagem            |
+
+| Métrica                          | Descrição                                                                                   | Unidade        |
+| -------------------------------- | ------------------------------------------------------------------------------------------- | -------------- |
+| Linhas de código (LOC - Plato)   | Total de linhas efetivas de código (excluindo comentários/linhas vazias)                    | Linhas         |
+| Linhas de código (Plato)         | Total de linhas de código, conforme reportado pelo Plato                                    | Linhas         |
+| Número de arquivos               | Total de arquivos ou componentes criados                                                    | Contagem       |
+| Complexidade estrutural (Plato)  | Complexidade do código medida por análise estática (ex.: Complexidade Ciclomática Agregada) | Pontuação      |
+| Complexidade Ciclomática (Plato) | Complexidade do fluxo de controle, conforme reportado pelo Plato                            | Pontuação      |
+| Code smells                      | Problemas de qualidade identificados por análise estática (SonarQube)                       | Contagem       |
+| Duplicação de código             | Percentual de código duplicado (SonarQube)                                                  | Percentual (%) |
+| Índice de manutenibilidade       | Indicador agregado de manutenibilidade (SonarQube + Plato)                                  | Pontuação      |
+
+| Métrica                      | Descrição                                                                   | Unidade       |
+| ---------------------------- | --------------------------------------------------------------------------- | ------------- |
+| Facilidade de uso percebida  | Avaliação subjetiva de facilidade na implementação inicial                  | Escala Likert |
+| Clareza conceitual percebida | Avaliação da organização conceitual e estrutura do framework                | Escala Likert |
+| Esforço mental percebido     | Avaliação de esforço cognitivo / frustração durante a resolução das tarefas | Escala Likert |
+
 ---
 
 ## 4. Escopo e contexto do experimento
 
-### 4.1 Escopo funcional / de processo (incluído e excluído)
+Esta seção define explicitamente os limites do experimento conduzido, detalhando o que está incluído e excluído da investigação, bem como o contexto, as premissas e as restrições que orientaram seu desenho e execução.
 
-Inclui a implementação de tarefas front-end equivalentes em cada framework. Exclui cenários de produção em larga escala, deploy e manutenção de longo prazo.
+### 4.1 Escopo funcional e de processo (incluído e excluído)
 
-### 4.2 Contexto do estudo (tipo de organização, projeto, experiência)
+O escopo do experimento inclui a implementação de tarefas front-end funcionalmente equivalentes em cada um dos frameworks avaliados, abrangendo funcionalidades comuns ao desenvolvimento de aplicações web modernas, como manipulação de estado, consumo de APIs, roteamento e organização modular do código.
 
-Projeto acadêmico conduzido com participantes de perfil similar, com conhecimento prévio básico em JavaScript e treinamento nivelado antes da execução.
+Estão excluídos do escopo cenários de produção em larga escala, atividades de deploy, configuração de pipelines de CI/CD, testes automatizados extensivos, manutenção evolutiva de longo prazo e avaliação de desempenho em ambiente produtivo. Essas exclusões visam concentrar a análise no processo de desenvolvimento inicial e no artefato produzido, alinhando o escopo aos objetivos de produtividade, qualidade do código e experiência do desenvolvedor.
+
+**Incluído**
+
+- Implementação de tarefas front-end equivalentes (CRUD, consumo de API, roteamento e gerenciamento de estado).
+- Uso controlado de frameworks JavaScript front-end: React, Vue e Angular.
+- Medição de produtividade, qualidade do código e experiência do desenvolvedor.
+- Análise estática automatizada e coleta de dados experimentais.
+
+**Excluído**
+
+- Cenários de produção em larga escala.
+- Atividades de deploy, CI/CD e manutenção de longo prazo.
+- Avaliação de desempenho em runtime sob carga real.
+- Métricas funcionais formais (ex.: Pontos de Função, EE, EO, EQ, ILF, EIF).
+
+### 4.2 Contexto do estudo
+
+O experimento foi conduzido em um contexto acadêmico controlado, com participantes selecionados a partir de um perfil homogêneo em termos de formação e conhecimento prévio em desenvolvimento web. Todos os participantes possuíam familiaridade básica com JavaScript, reduzindo o impacto de diferenças extremas de background técnico.
+
+Antes da execução das tarefas, os participantes passaram por um treinamento nivelado, com acesso às mesmas fontes de documentação, exemplos e orientações, de forma a minimizar vieses relacionados à familiaridade desigual com os frameworks avaliados.
 
 ### 4.3 Premissas
 
-- Ambiente de desenvolvimento estável e padronizado.
-- Ferramentas e documentação igualmente disponíveis.
-- Participantes submetidos ao mesmo treinamento inicial.
+O desenho experimental adotou as seguintes premissas:
+
+- Ambiente de desenvolvimento estável, padronizado e equivalente para todos os participantes.
+- Disponibilização uniforme de ferramentas, bibliotecas, documentação oficial e materiais de apoio.
+- Execução das tarefas sob instruções claras e idênticas.
+- Participantes submetidos ao mesmo treinamento inicial e às mesmas condições de execução.
+
+Essas premissas foram fundamentais para garantir comparabilidade entre os resultados obtidos nos diferentes frameworks.
 
 ### 4.4 Restrições
 
-Tempo limitado para execução do experimento e número reduzido de participantes.
+O experimento esteve sujeito a restrições de tempo e de recursos, refletidas no número limitado de participantes e na duração controlada das sessões de desenvolvimento. Tais restrições são inerentes a estudos empíricos com participantes humanos e influenciaram o tamanho do escopo funcional das tarefas propostas.
+
+Além disso, a necessidade de padronização do ambiente e das tarefas impôs limites à complexidade dos cenários avaliados, priorizando clareza metodológica em detrimento de abrangência funcional.
 
 ### 4.5 Limitações previstas
 
-Resultados limitados ao contexto acadêmico e a tarefas de escopo reduzido.
+Os resultados do estudo são limitados ao contexto acadêmico em que o experimento foi conduzido, às tarefas definidas e às versões específicas dos frameworks avaliados. Dessa forma, não se pretende generalizar diretamente os resultados para projetos industriais de grande escala ou para cenários com ciclos longos de manutenção.
+
+Ainda assim, as limitações previstas foram consideradas desde a definição do escopo, permitindo que o estudo se concentre de forma objetiva e controlada nos aspectos de interesse, sem comprometer a validade das conclusões dentro dos limites estabelecidos.
 
 ---
 
@@ -177,15 +251,15 @@ Resultados limitados ao contexto acadêmico e a tarefas de escopo reduzido.
 
 ### 5.1 Stakeholders principais
 
-Estudantes, orientador, banca avaliadora, comunidade acadêmica e desenvolvedores iniciantes.
+Os principais stakeholders deste estudo incluem desenvolvedores front-end que buscam embasamento técnico para decidir qual framework aprender ou adotar em seus projetos; instrutores e educadores da área de desenvolvimento web, interessados em apoiar o processo de ensino com evidências empíricas; pesquisadores acadêmicos voltados a estudos experimentais em Engenharia de Software; e tomadores de decisão técnica em equipes de desenvolvimento front-end, responsáveis pela definição de padrões tecnológicos e arquiteturais.
 
 ### 5.2 Interesses e expectativas dos stakeholders
 
-Obter evidências objetivas que auxiliem na escolha e ensino de frameworks front-end.
+Espera-se que os stakeholders obtenham evidências empíricas e comparáveis que auxiliem na avaliação de frameworks JavaScript front-end sob a perspectiva da produtividade, qualidade do código e experiência do desenvolvedor. Essas evidências podem apoiar tanto decisões individuais de aprendizado quanto escolhas técnicas em contextos educacionais, acadêmicos e profissionais.
 
 ### 5.3 Impactos potenciais no processo / produto
 
-Impacto restrito ao esforço experimental e à geração de conhecimento acadêmico.
+Embora o impacto direto do estudo esteja restrito ao esforço experimental e à geração de conhecimento acadêmico, seus resultados podem contribuir para escolhas tecnológicas mais adequadas a diferentes contextos de desenvolvimento. A adoção de frameworks alinhados às necessidades do projeto e ao perfil do desenvolvedor tem potencial para aumentar a produtividade, melhorar a eficiência do processo de desenvolvimento e elevar a qualidade do software produzido. Indiretamente, tais benefícios podem refletir em ciclos de desenvolvimento mais curtos, maior sustentabilidade técnica dos projetos e melhoria da qualidade de vida dos desenvolvedores, ao reduzir esforço cognitivo desnecessário e retrabalho. Nesse sentido, a compreensão empírica dos trade-offs entre tecnologias torna-se um fator relevante para decisões técnicas mais conscientes.
 
 ---
 
