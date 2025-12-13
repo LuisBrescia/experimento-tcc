@@ -300,55 +300,127 @@ Nível de significância adotado: α = 0,05. O poder estatístico será limitado
 
 ## 8. Variáveis, fatores, tratamentos e objetos de estudo
 
+Esta seção descreve formalmente os elementos experimentais do estudo, incluindo objetos de análise, participantes, variáveis, fatores, tratamentos e possíveis fontes de confusão, de modo a tornar o experimento claro, controlável e replicável.
+
+---
+
 ### 8.1 Objetos de estudo
 
-Conjunto de tarefas front-end equivalentes, previamente definidas.
+Os objetos de estudo consistem em um conjunto de tarefas front-end equivalentes, previamente definidas e padronizadas, que simulam funcionalidades comuns em aplicações web modernas. As tarefas envolvem, de forma progressiva, aspectos como renderização de componentes, operações CRUD, consumo de APIs e gerenciamento de estado, sendo implementadas de maneira independente em cada tecnologia avaliada.
 
-### 8.2 Sujeitos / participantes (visão geral)
+---
 
-Desenvolvedores com conhecimento básico em JavaScript e sem especialização profunda em um único framework.
+### 8.2 Sujeitos / participantes
 
-### 8.3 Variáveis independentes (fatores) e seus níveis
+Os participantes do experimento são desenvolvedores com conhecimento básico em JavaScript e experiência geral em desenvolvimento front-end, mas sem especialização profunda em apenas um dos frameworks avaliados. Antes da execução do experimento, todos os participantes recebem treinamento nivelado, com o objetivo de reduzir discrepâncias de conhecimento específico entre as tecnologias analisadas.
 
-Tecnologia JavaScript front-end utilizada no desenvolvimento da tarefa, com os seguintes níveis: React, Vue e Angular.
+---
 
-Apesar das diferenças conceituais — sendo React formalmente uma biblioteca e Vue/Angular frameworks —, todas as tecnologias são consideradas comparáveis do ponto de vista operacional, pois suportam o desenvolvimento completo de interfaces front-end modernas.
+### 8.3 Variáveis do estudo
 
-### 8.4 Tratamentos (condições experimentais)
+A Tabela a seguir apresenta as variáveis consideradas no experimento, classificadas quanto ao seu tipo, descrição e forma de medição.
 
-Execução das mesmas tarefas em cada framework, seguindo protocolo idêntico.
+#### Tabela 1 – Variáveis do estudo
 
-### 8.5 Variáveis dependentes (respostas)
+| Variável                 | Tipo         | Descrição                                              | Forma de medição              |
+| ------------------------ | ------------ | ------------------------------------------------------ | ----------------------------- |
+| Framework                | Independente | Tecnologia JavaScript utilizada na implementação       | React, Vue ou Angular         |
+| Tempo de desenvolvimento | Dependente   | Tempo total necessário para concluir cada tarefa       | Cronometragem em minutos      |
+| Linhas de código (LOC)   | Dependente   | Quantidade de linhas efetivas de código produzidas     | Contagem automática (Plato)   |
+| Número de erros          | Dependente   | Incidência de erros sintáticos ou lógicos detectados   | Linters e análise estática    |
+| Complexidade ciclomática | Dependente   | Complexidade estrutural do fluxo de controle do código | Análise estática (Plato)      |
+| Duplicação de código     | Dependente   | Percentual de código repetido no projeto               | SonarQube                     |
+| Nota de DX               | Dependente   | Avaliação subjetiva da experiência do desenvolvedor    | Questionário em escala Likert |
 
-Tempo de implementação, LOC, número de erros, complexidade ciclomática e DX.
+---
 
-### 8.6 Variáveis de controle / bloqueio
+### 8.4 Fatores e níveis experimentais
 
-Ambiente de desenvolvimento, tarefas propostas e treinamento inicial.
+Os fatores do experimento correspondem às variáveis independentes ou controladas que influenciam diretamente a execução do estudo.
 
-### 8.7 Possíveis variáveis de confusão conhecidas
+#### Tabela 2 – Fatores experimentais
 
-Experiência prévia específica, motivação individual e familiaridade com ferramentas auxiliares.
+| Fator                   | Descrição                                              |
+| ----------------------- | ------------------------------------------------------ |
+| Framework               | Tecnologia JavaScript front-end utilizada              |
+| Tipo de tarefa          | Conjunto de funcionalidades com complexidade crescente |
+| Perfil do desenvolvedor | Nível de experiência geral em JavaScript               |
+
+---
+
+### 8.5 Tratamentos (condições experimentais)
+
+Os tratamentos correspondem às combinações específicas dos níveis dos fatores aplicados durante o experimento.
+
+#### Tabela 3 – Tratamentos aplicados
+
+| Fator          | Tratamentos / Níveis                                   |
+| -------------- | ------------------------------------------------------ |
+| Framework      | React · Vue · Angular                                  |
+| Tipo de tarefa | Estática · CRUD simples · CRUD com API · Estado global |
+| Desenvolvedor  | Participantes com treinamento nivelado                 |
+
+Apesar de React ser formalmente classificado como uma biblioteca e Vue/Angular como frameworks, todas as tecnologias são tratadas como comparáveis do ponto de vista operacional, uma vez que permitem o desenvolvimento completo de aplicações front-end modernas.
+
+---
+
+### 8.6 Combinação experimental
+
+Cada participante executa todas as tarefas em todos os frameworks, seguindo um protocolo padronizado.
+
+#### Tabela 4 – Combinações experimentais
+
+| Framework | Número de tarefas | Execuções |
+| --------- | ----------------- | --------- |
+| React     | 4                 | R1 – R4   |
+| Vue       | 4                 | V1 – V4   |
+| Angular   | 4                 | A1 – A4   |
+
+Totalizando **12 execuções controladas por participante**.
+
+---
+
+### 8.7 Variáveis de controle / bloqueio
+
+Para reduzir a influência de fatores externos, as seguintes variáveis são mantidas constantes ao longo do experimento:
+
+- Ambiente de desenvolvimento (IDE, sistema operacional e versões das ferramentas)
+- Conjunto de tarefas e requisitos funcionais
+- Treinamento inicial e materiais de apoio
+- Tempo máximo disponível para execução das tarefas
+
+---
+
+### 8.8 Possíveis variáveis de confusão conhecidas
+
+Algumas variáveis não controláveis podem influenciar os resultados e são consideradas na análise:
+
+- Experiência prévia específica com algum framework avaliado
+- Grau de motivação individual dos participantes
+- Familiaridade com ferramentas auxiliares
+- Diferenças individuais de estilo de programação
+
+Essas variáveis são mitigadas por meio de treinamento nivelado, desenho experimental consistente e análise estatística adequada.
 
 ---
 
 ## 9. Desenho experimental
 
-### 9.1 Tipo de desenho (completamente randomizado, blocos, fatorial, etc.)
+### 9.1 Tipo de desenho experimental
 
-Desenho em blocos controlados.
+O experimento adota um **desenho em blocos controlados, do tipo intra-sujeitos**, no qual todos os participantes executam as mesmas tarefas em todos os frameworks avaliados. Esse desenho foi escolhido com o objetivo de reduzir a variabilidade entre sujeitos, uma vez que cada participante atua como seu próprio controle, permitindo comparações mais precisas entre as tecnologias analisadas.
 
-### 9.2 Randomização e alocação
+### 9.2 Randomização e alocação dos tratamentos
 
-A ordem de execução dos frameworks será balanceada entre os participantes.
+A ordem de execução dos frameworks é **randomizada e balanceada entre os participantes**, de modo a minimizar efeitos de aprendizado, fadiga ou familiaridade progressiva com as tarefas. Essa estratégia busca garantir que nenhum framework seja sistematicamente beneficiado ou prejudicado pela sequência de execução.
 
 ### 9.3 Balanceamento e contrabalanço
 
-Treinamento e tarefas padronizadas para todos os sujeitos.
+Além da randomização, o experimento adota **contrabalanço parcial** na ordem das tarefas e frameworks, assegurando que diferentes participantes iniciem o experimento por tecnologias distintas. O treinamento, os materiais de apoio e as tarefas são rigorosamente padronizados para todos os sujeitos, reduzindo vieses relacionados à preparação ou à compreensão dos requisitos.
 
-### 9.4 Número de grupos e sessões
+### 9.4 Número de grupos e sessões experimentais
 
-3 frameworks × 4 tarefas por participante.
+O experimento envolve **um único grupo de participantes**, submetido a múltiplas condições experimentais. Cada participante realiza a implementação de **4 tarefas em cada um dos 3 frameworks**, totalizando **12 execuções controladas por participante**, distribuídas em sessões previamente planejadas.
 
 ---
 
@@ -356,67 +428,96 @@ Treinamento e tarefas padronizadas para todos os sujeitos.
 
 ### 10.1 População-alvo
 
-Desenvolvedores front-end JavaScript em formação.
+A população-alvo do estudo é composta por **desenvolvedores front-end JavaScript em formação**, com conhecimento prévio básico em desenvolvimento web.
 
 ### 10.2 Critérios de inclusão de sujeitos
 
-Conhecimento básico em JavaScript e disponibilidade para todas as sessões.
+São considerados aptos a participar do experimento indivíduos que atendam aos seguintes critérios:
+
+- Conhecimento básico em algum dos frameworks JavaScript front-end avaliados (React, Vue ou Angular) ou noção média em JavaScript.
+- Familiaridade geral com desenvolvimento front-end.
+- Concordância com os termos éticos do estudo.
 
 ### 10.3 Critérios de exclusão de sujeitos
 
-Especialistas avançados em apenas um dos frameworks avaliados.
+São excluídos do estudo participantes que:
 
-### 10.4 Tamanho da amostra planejado (por grupo)
+- Não completem todas as etapas do experimento.
+- Apresentem dificuldades técnicas que inviabilizem a execução das tarefas.
 
-Entre 6 e 10 participantes, considerando desenho intra-sujeitos.
+### 10.4 Tamanho da amostra planejado
 
-### 10.5 Método de seleção / recrutamento
+O tamanho da amostra planejado situa-se entre **6 e 10 participantes**, considerando o desenho intra-sujeitos e a natureza exploratória do estudo. Esse tamanho é compatível com experimentos acadêmicos controlados em Engenharia de Software, permitindo análise estatística inicial e observação de tendências relevantes.
 
-Convite a estudantes do curso de Engenharia de Software.
+### 10.5 Método de seleção e recrutamento
+
+Os participantes são recrutados por meio de **convites direcionados a estudantes** do curso de Engenharia de Software e áreas afins, de forma voluntária, sem incentivos financeiros, respeitando princípios éticos e acadêmicos.
 
 ### 10.6 Treinamento e preparação dos sujeitos
 
-Treinamento nivelado introdutório em cada framework antes da execução.
+Considerando que os participantes já possuem conhecimento prévio em desenvolvimento front-end, o treinamento inicial será restrito a um **overview das tarefas experimentais** e às **principais particularidades de cada framework** relevantes para a execução do estudo. O objetivo desse treinamento é alinhar o entendimento sobre a estrutura dos projetos, ferramentas utilizadas e critérios de execução, evitando vieses decorrentes de desconhecimento do contexto experimental, sem aprofundamento técnico adicional.
 
 ---
 
 ## 11. Instrumentação e protocolo operacional
 
-### 11.1 Instrumentos de coleta (questionários, logs, planilhas, etc.)
+### 11.1 Instrumentos de coleta de dados
 
-Cronômetros, logs de commits, SonarQube e questionários de DX.
+A coleta de dados é realizada por meio de múltiplos instrumentos, incluindo:
 
-### 11.2 Materiais de suporte (instruções, guias)
+- Cronometragem do tempo de implementação;
+- Logs de commits e histórico de versionamento;
+- Ferramentas de análise estática de código (SonarQube e Plato);
+- Questionários de experiência do desenvolvedor (DX).
 
-Guias de tarefas, checklist de execução e documentação oficial dos frameworks.
+### 11.2 Materiais de suporte
 
-### 11.3 Procedimento experimental (protocolo – visão passo a passo)
+Os participantes recebem materiais de suporte padronizados, tais como:
 
-Planejamento → treinamento → execução das tarefas → coleta de métricas → análise.
+- Guias de implementação das tarefas;
+- Checklists de execução;
+- Documentação oficial dos frameworks;
+- Exemplos mínimos de configuração do ambiente.
 
-### 11.4 Plano de piloto (se haverá piloto, escopo e critérios de ajuste)
+### 11.3 Procedimento experimental
 
-Será realizado piloto com 1 ou 2 participantes para ajuste do protocolo.
+O protocolo experimental segue as seguintes etapas:
+
+1. Apresentação do experimento e instruções gerais;
+2. Treinamento nivelado nos frameworks;
+3. Execução das tarefas em cada framework, com cronometragem;
+4. Coleta automática e manual das métricas definidas;
+5. Aplicação dos questionários de DX ao final de cada execução;
+6. Consolidação dos dados coletados para análise posterior.
+
+![Fluxo do protocolo experimental](./fluxograma.png)
+
+### 11.4 Plano de piloto
+
+Antes da execução definitiva, será realizado um **estudo piloto** com 1 ou 2 participantes. O piloto tem como objetivo validar o protocolo, ajustar o tempo estimado das tarefas, verificar a clareza das instruções e identificar possíveis problemas operacionais ou de instrumentação.
 
 ---
 
 ## 12. Plano de análise de dados (pré-execução)
 
-### 12.1 Estratégia geral de análise (como responderá às questões)
+### 12.1 Estratégia geral de análise
 
-Comparação estatística das métricas entre frameworks.
+Os dados coletados serão analisados de forma quantitativa e qualitativa, visando responder às questões de pesquisa definidas. As métricas serão comparadas entre os frameworks, respeitando o desenho intra-sujeitos e as características dos dados obtidos.
 
 ### 12.2 Métodos estatísticos planejados
 
-ANOVA ou testes não paramétricos equivalentes, conforme distribuição dos dados.
+Para as métricas quantitativas, serão utilizados testes estatísticos adequados à distribuição dos dados, incluindo:
+
+- ANOVA para medidas repetidas, quando aplicável;
+- Testes não paramétricos equivalentes (como Friedman ou Wilcoxon), caso os pressupostos não sejam atendidos.
 
 ### 12.3 Tratamento de dados faltantes e outliers
 
-Dados faltantes serão descartados; outliers analisados caso a caso.
+Dados incompletos ou faltantes serão analisados e, quando necessário, excluídos de forma justificada. Outliers serão investigados individualmente, avaliando se representam erro de coleta ou variação legítima do comportamento dos participantes.
 
-### 12.4 Plano de análise para dados qualitativos (se houver)
+### 12.4 Análise de dados qualitativos
 
-Análise temática das respostas abertas dos questionários.
+As respostas abertas dos questionários de DX serão analisadas por meio de **análise qualitativa exploratória**, buscando identificar padrões recorrentes, percepções comuns e divergências relevantes entre os frameworks avaliados.
 
 ---
 
@@ -460,19 +561,19 @@ As limitações apresentadas não invalidam os resultados, mas delimitam clarame
 
 ### 14.1 Questões éticas (uso de sujeitos, incentivos, etc.)
 
-Participação voluntária, sem incentivos financeiros.
+A participação no experimento é estritamente voluntária, não havendo qualquer tipo de incentivo financeiro, acadêmico ou profissional associado. Os participantes podem interromper sua participação a qualquer momento, sem necessidade de justificativa e sem qualquer prejuízo.
 
 ### 14.2 Consentimento informado
 
-Consentimento obtido antes da participação.
+Todos os participantes são informados previamente sobre os objetivos do estudo, o procedimento experimental, as métricas coletadas e o uso dos dados exclusivamente para fins acadêmicos. O consentimento informado é obtido antes do início das atividades experimentais.
 
 ### 14.3 Privacidade e proteção de dados
 
-Dados anonimizados e armazenados localmente.
+Os dados coletados são anonimizados, não sendo registrados nomes, identificadores pessoais ou qualquer informação sensível. Os resultados são armazenados localmente em ambiente controlado e utilizados apenas para análise agregada e publicação acadêmica, garantindo a confidencialidade dos participantes.
 
 ### 14.4 Aprovações necessárias (comitê de ética, jurídico, DPO, etc.)
 
-Não aplicável ao contexto acadêmico local.
+Devido ao caráter acadêmico do estudo, à ausência de dados sensíveis e à não exposição dos participantes a riscos físicos, psicológicos ou profissionais, não é necessária aprovação por comitê de ética, instância jurídica ou autoridade de proteção de dados no contexto institucional em que o experimento é conduzido.
 
 ---
 
@@ -480,19 +581,19 @@ Não aplicável ao contexto acadêmico local.
 
 ### 15.1 Recursos humanos e papéis
 
-Pesquisador principal e participantes.
+O estudo envolve um pesquisador principal, responsável pelo desenho experimental, condução do protocolo, consolidação dos dados e análise dos resultados, além dos participantes, que executam as tarefas propostas conforme as condições experimentais definidas.
 
 ### 15.2 Infraestrutura técnica necessária
 
-Computadores pessoais, IDEs e ferramentas open source.
+São utilizados computadores pessoais dos participantes, ambiente de desenvolvimento local com suporte a JavaScript, IDEs modernas e ferramentas open source para análise estática, controle de versão e coleta de métricas.
 
 ### 15.3 Materiais e insumos
 
-Documentação, questionários e ferramentas de análise.
+Incluem guias de execução das tarefas, documentação oficial dos frameworks avaliados, questionários de experiência do desenvolvedor, scripts de coleta e ferramentas automatizadas de análise de código.
 
 ### 15.4 Orçamento e custos estimados
 
-Sem custos financeiros diretos.
+Não há custos financeiros diretos associados ao experimento, uma vez que todas as ferramentas utilizadas são gratuitas ou open source e a infraestrutura necessária já está disponível no contexto acadêmico do estudo.
 
 ---
 
@@ -500,15 +601,15 @@ Sem custos financeiros diretos.
 
 ### 16.1 Macrocronograma (até o início da execução)
 
-Planejamento e treinamento ao longo de um semestre.
+O experimento é planejado para ser conduzido ao longo de um semestre acadêmico. As atividades iniciais incluem definição detalhada do protocolo, preparação do ambiente, elaboração dos materiais de apoio e treinamento dos participantes, seguidas pela execução experimental, análise dos dados e consolidação dos resultados.
 
 ### 16.2 Dependências entre atividades
 
-Treinamento deve preceder execução experimental.
+A execução das tarefas experimentais depende diretamente da finalização do treinamento e da validação do ambiente de desenvolvimento. A coleta e análise de dados só podem ocorrer após a conclusão de todas as sessões experimentais, garantindo consistência e comparabilidade entre os resultados.
 
 ### 16.3 Riscos operacionais e plano de contingência
 
-Reagendamento de sessões em caso de imprevistos.
+Os principais riscos operacionais incluem indisponibilidade temporária de participantes, falhas no ambiente de desenvolvimento ou inconsistências na coleta de dados. Como plano de contingência, estão previstos o reagendamento de sessões, a substituição controlada de participantes e a validação prévia do protocolo por meio de execução piloto, reduzindo a probabilidade de falhas durante o experimento.
 
 ---
 
@@ -516,15 +617,21 @@ Reagendamento de sessões em caso de imprevistos.
 
 ### 17.1 Papéis e responsabilidades formais
 
-Pesquisador principal responsável por execução e análise.
+O pesquisador principal é responsável pelo planejamento detalhado do experimento, condução das sessões experimentais, coleta e consolidação dos dados, execução das análises estatísticas e redação do relatório final.  
+Os participantes têm como responsabilidade executar as tarefas conforme o protocolo definido, respeitando as instruções fornecidas e os tempos estabelecidos.  
+O orientador acadêmico atua como instância de supervisão metodológica, acompanhando decisões críticas de desenho experimental, análise e interpretação dos resultados.
 
 ### 17.2 Ritos de acompanhamento pré-execução
 
-Revisões semanais do plano.
+Antes do início da execução experimental, serão realizadas revisões periódicas do plano, com foco na verificação de consistência entre objetivos, questões e métricas, bem como na validação do protocolo operacional.  
+Essas revisões incluem a checagem do ambiente técnico, dos instrumentos de coleta e do material de apoio, além da avaliação dos resultados do estudo piloto.  
+A aprovação final do plano marca o congelamento do desenho experimental e autoriza o início da execução com os participantes.
 
 ### 17.3 Processo de controle de mudanças no plano
 
-Mudanças documentadas e versionadas.
+Qualquer alteração no escopo, métricas, instrumentos ou procedimentos após a aprovação do plano deverá ser formalmente registrada, justificada e versionada.  
+Mudanças relevantes serão documentadas no repositório do experimento, com descrição clara do impacto esperado sobre validade, comparabilidade e reprodutibilidade.  
+Alterações estruturais não planejadas durante a execução serão evitadas; caso ocorram, serão explicitamente relatadas e consideradas na análise e discussão dos resultados.
 
 ---
 
@@ -532,15 +639,21 @@ Mudanças documentadas e versionadas.
 
 ### 18.1 Repositórios e convenções de nomeação
 
-Repositório Git com versionamento semântico.
+Todo o material do experimento será mantido em um repositório Git público, organizado por diretórios funcionais (protocolo, tarefas, dados brutos, scripts de análise e relatório).  
+Será adotado versionamento semântico para os principais artefatos, permitindo rastrear alterações no desenho experimental, nos instrumentos de coleta e no processo de análise.  
+Commits e releases conterão descrições claras, facilitando auditoria, replicação e extensão futura do estudo.
 
 ### 18.2 Templates e artefatos padrão
 
-Templates de tarefas, questionários e planilhas.
+Serão disponibilizados templates padronizados para descrição das tarefas, guias de implementação, formulários de consentimento, questionários de experiência e planilhas de coleta de dados.  
+Os artefatos seguirão convenções consistentes de nomenclatura e estrutura, garantindo uniformidade entre execuções e reduzindo ambiguidades na interpretação dos dados.  
+Sempre que possível, os templates serão acompanhados de exemplos preenchidos, auxiliando replicações independentes.
 
 ### 18.3 Plano de empacotamento para replicação futura
 
-Disponibilização pública do material experimental.
+Ao final do experimento, todo o material necessário para replicação será empacotado e disponibilizado publicamente, incluindo protocolo experimental, código-fonte das soluções, dados anonimizados, scripts de análise e instruções passo a passo.  
+O empacotamento buscará minimizar dependências externas e explicitar versões de ferramentas e frameworks utilizadas.  
+Eventuais limitações conhecidas para replicação serão documentadas de forma explícita.
 
 ---
 
@@ -548,26 +661,38 @@ Disponibilização pública do material experimental.
 
 ### 19.1 Públicos e mensagens-chave pré-execução
 
-Orientador e participantes.
+Os principais públicos incluem o orientador acadêmico e os participantes do experimento.  
+As mensagens pré-execução concentram-se no alinhamento de expectativas, apresentação do protocolo, esclarecimento de responsabilidades e reforço das regras de execução.  
+Também serão comunicados prazos, critérios de participação e canais de suporte durante o experimento.
 
 ### 19.2 Canais e frequência de comunicação
 
-Reuniões presenciais e e-mail.
+A comunicação ocorrerá principalmente por reuniões presenciais ou remotas, complementadas por e-mail e mensagens assíncronas quando necessário.  
+Reuniões de alinhamento serão realizadas antes do início da execução e após o estudo piloto.  
+Comunicações adicionais poderão ocorrer sob demanda para esclarecimento de dúvidas operacionais.
 
 ### 19.3 Pontos de comunicação obrigatórios
 
-Início, ajustes e encerramento do experimento.
+São definidos como pontos obrigatórios de comunicação: início formal do experimento, encerramento do treinamento, início da execução, eventuais ajustes autorizados e encerramento das sessões experimentais.  
+Ao final, será realizada uma comunicação de fechamento, informando próximos passos, análise dos dados e disponibilização dos resultados.
 
 ---
 
 ## 20. Critérios de prontidão para execução (Definition of Ready)
 
-### 20.1 Checklist de prontidão (itens que devem estar completos)
+### 20.1 Checklist de prontidão
 
-- Protocolo definido
-- Participantes recrutados
-- Ferramentas configuradas
+A execução do experimento somente será iniciada após a verificação dos seguintes itens:
+
+- Protocolo experimental completo, revisado e aprovado
+- Questões de pesquisa, métricas e instrumentos de coleta validados
+- Participantes recrutados e consentimento informado obtido
+- Ambiente técnico configurado e testado
+- Ferramentas de análise estática e coleta de métricas operacionais
+- Materiais de apoio e templates finalizados
+- Estudo piloto executado e ajustes incorporados
 
 ### 20.2 Aprovações finais para iniciar a operação
 
-Aprovação do orientador.
+A autorização formal para início da execução depende da aprovação do orientador acadêmico e da confirmação de que todos os itens do checklist de prontidão foram atendidos.  
+Uma vez concedida, o desenho experimental é considerado congelado, e quaisquer mudanças posteriores seguirão o processo formal de controle de mudanças definido na governança do experimento.
