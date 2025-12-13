@@ -1,3 +1,7 @@
+# Plano Experimental – Benchmark de Frameworks JavaScript Front-end
+
+---
+
 ## 1. Identificação básica
 
 ### 1.1 Título do experimento
@@ -15,7 +19,7 @@ Avaliação empírica de produtividade, qualidade de código e curva de aprendiz
 | 2025-12-08 | 1.0    | Versão inicial do documento                            | Luís Felipe Teixeira Dias Brescia |
 | 2025-12-13 | 2.0    | Formatação com novo template, revisão e ajustes finais | Luís Felipe Teixeira Dias Brescia |
 
-**Versão atual: v2.0**
+**Versão atual:** v2.0
 
 ### 1.4 Datas (criação, última atualização)
 
@@ -40,19 +44,19 @@ Trabalho de Conclusão de Curso (TCC) – Engenharia de Software – PUC Minas.
 
 ### 2.1 Descrição do problema / oportunidade
 
-A escolha de frameworks JavaScript é frequentemente guiada por popularidade e opinião subjetiva, sem base empírica sólida sobre produtividade, qualidade de código e curva de aprendizado.
+A escolha de frameworks JavaScript para desenvolvimento front-end é frequentemente orientada por popularidade, tendências de mercado ou preferências pessoais, sem o suporte de evidências empíricas comparáveis. Essa ausência de dados dificulta decisões técnicas fundamentadas, especialmente no contexto educacional e em equipes com desenvolvedores em formação.
 
 ### 2.2 Contexto organizacional e técnico
 
-Ambiente acadêmico, com foco em desenvolvimento front-end web utilizando frameworks JavaScript modernos (React, Vue e Angular), IDEs padronizadas e ferramentas de análise estática.
+O experimento será conduzido em ambiente acadêmico controlado, utilizando frameworks JavaScript modernos (React, Vue e Angular), com IDEs padronizadas, versionamento via Git e ferramentas de análise estática de código.
 
 ### 2.3 Trabalhos e evidências prévias (internos e externos)
 
-Vídeos comparativos populares (ex.: Fireship) e estudos empíricos limitados na literatura acadêmica sobre produtividade em frameworks front-end.
+Existem comparações informais amplamente divulgadas em vídeos e artigos técnicos (por exemplo, Fireship), porém com metodologia limitada. A literatura acadêmica ainda apresenta poucos estudos controlados focados em produtividade e qualidade no desenvolvimento front-end.
 
 ### 2.4 Referencial teórico e empírico essencial
 
-Engenharia de Software Empírica, GQM (Goal–Question–Metric), métricas de código (LOC, complexidade ciclomática), DX e estudos comparativos de frameworks.
+Engenharia de Software Empírica, GQM (Goal–Question–Metric), métricas de código-fonte (LOC, complexidade ciclomática), Developer Experience (DX) e estudos comparativos de tecnologias.
 
 ---
 
@@ -64,20 +68,20 @@ Analisar e comparar frameworks JavaScript front-end quanto à produtividade, qua
 
 ### 3.2 Objetivos específicos
 
-- Medir produtividade de implementação.
-- Avaliar legibilidade e complexidade estrutural.
-- Identificar e quantificar code smells.
-- Comparar curva de aprendizado e DX.
+- Medir a produtividade de implementação em cada framework.
+- Avaliar legibilidade e complexidade estrutural do código produzido.
+- Identificar e quantificar ocorrências de code smells.
+- Comparar a curva de aprendizado e a experiência do desenvolvedor (DX).
 
 ### 3.3 Questões de pesquisa / de negócio
 
 - Q1: Qual framework permite maior produtividade?
-- Q2: Qual gera código mais manutenível?
-- Q3: Qual apresenta melhor DX inicial?
+- Q2: Qual framework gera código mais manutenível?
+- Q3: Qual framework apresenta melhor DX inicial?
 
 ### 3.4 Métricas associadas (GQM)
 
-Tempo de implementação, LOC, complexidade ciclomática, duplicação de código, número de erros, nota DX.
+Tempo de implementação, LOC, complexidade ciclomática, duplicação de código, número de erros, nota de DX coletada por questionário.
 
 ---
 
@@ -85,23 +89,25 @@ Tempo de implementação, LOC, complexidade ciclomática, duplicação de códig
 
 ### 4.1 Escopo funcional / de processo (incluído e excluído)
 
-Inclui implementação de tarefas front-end equivalentes. Exclui cenários de produção em larga escala.
+Inclui a implementação de tarefas front-end equivalentes em cada framework. Exclui cenários de produção em larga escala, deploy e manutenção de longo prazo.
 
 ### 4.2 Contexto do estudo (tipo de organização, projeto, experiência)
 
-Projeto acadêmico com desenvolvedores de perfil similar e treinamento nivelado.
+Projeto acadêmico conduzido com participantes de perfil similar, com conhecimento prévio básico em JavaScript e treinamento nivelado antes da execução.
 
 ### 4.3 Premissas
 
-Ambiente estável, ferramentas disponíveis e treinamento equivalente.
+- Ambiente de desenvolvimento estável e padronizado.
+- Ferramentas e documentação igualmente disponíveis.
+- Participantes submetidos ao mesmo treinamento inicial.
 
 ### 4.4 Restrições
 
-Tempo limitado e número reduzido de participantes.
+Tempo limitado para execução do experimento e número reduzido de participantes.
 
 ### 4.5 Limitações previstas
 
-Generalização limitada ao contexto acadêmico.
+Resultados limitados ao contexto acadêmico e a tarefas de escopo reduzido.
 
 ---
 
@@ -109,15 +115,15 @@ Generalização limitada ao contexto acadêmico.
 
 ### 5.1 Stakeholders principais
 
-Estudantes, orientador, comunidade acadêmica e desenvolvedores.
+Estudantes, orientador, banca avaliadora, comunidade acadêmica e desenvolvedores iniciantes.
 
 ### 5.2 Interesses e expectativas dos stakeholders
 
-Obter evidências objetivas para apoiar decisões técnicas.
+Obter evidências objetivas que auxiliem na escolha e ensino de frameworks front-end.
 
 ### 5.3 Impactos potenciais no processo / produto
 
-Impacto mínimo, restrito ao esforço experimental.
+Impacto restrito ao esforço experimental e à geração de conhecimento acadêmico.
 
 ---
 
@@ -125,15 +131,16 @@ Impacto mínimo, restrito ao esforço experimental.
 
 ### 6.1 Riscos de alto nível (negócio, técnicos, etc.)
 
-Viés de proficiência e limitações estatísticas.
+- Viés de proficiência prévia dos participantes.
+- Baixo poder estatístico devido ao tamanho da amostra.
 
 ### 6.2 Critérios de sucesso globais (go / no-go)
 
-Coleta completa de dados e análises estatísticas válidas.
+Coleta completa de dados, execução conforme protocolo e análises estatísticas válidas.
 
 ### 6.3 Critérios de parada antecipada (pré-execução)
 
-Indisponibilidade de participantes ou ambiente.
+Indisponibilidade de participantes ou falhas críticas no ambiente experimental.
 
 ---
 
@@ -141,16 +148,16 @@ Indisponibilidade de participantes ou ambiente.
 
 ### 7.1 Modelo conceitual do experimento
 
-Framework influencia produtividade, qualidade e DX.
+O framework JavaScript utilizado influencia diretamente a produtividade, a qualidade do código e a experiência do desenvolvedor.
 
 ### 7.2 Hipóteses formais (H0, H1)
 
-H0: Não há diferença significativa entre frameworks.
-H1: Há diferença estatisticamente significativa.
+- H0: Não há diferença estatisticamente significativa entre os frameworks avaliados.
+- H1: Existe diferença estatisticamente significativa entre pelo menos dois frameworks.
 
 ### 7.3 Nível de significância e considerações de poder
 
-α = 0,05; poder limitado pelo tamanho da amostra.
+Nível de significância adotado: α = 0,05. O poder estatístico será limitado pelo tamanho da amostra disponível.
 
 ---
 
@@ -158,31 +165,31 @@ H1: Há diferença estatisticamente significativa.
 
 ### 8.1 Objetos de estudo
 
-Tarefas front-end equivalentes.
+Conjunto de tarefas front-end equivalentes, previamente definidas.
 
 ### 8.2 Sujeitos / participantes (visão geral)
 
-Desenvolvedores com proficiência base semelhante.
+Desenvolvedores com conhecimento básico em JavaScript e sem especialização profunda em um único framework.
 
 ### 8.3 Variáveis independentes (fatores) e seus níveis
 
-Framework: React, Vue, Angular.
+Framework JavaScript: React, Vue e Angular.
 
 ### 8.4 Tratamentos (condições experimentais)
 
-Execução das mesmas tarefas em cada framework.
+Execução das mesmas tarefas em cada framework, seguindo protocolo idêntico.
 
 ### 8.5 Variáveis dependentes (respostas)
 
-Tempo, LOC, erros, complexidade, DX.
+Tempo de implementação, LOC, número de erros, complexidade ciclomática e DX.
 
 ### 8.6 Variáveis de controle / bloqueio
 
-Ambiente, tarefas e treinamento.
+Ambiente de desenvolvimento, tarefas propostas e treinamento inicial.
 
 ### 8.7 Possíveis variáveis de confusão conhecidas
 
-Experiência prévia e motivação.
+Experiência prévia específica, motivação individual e familiaridade com ferramentas auxiliares.
 
 ---
 
@@ -194,15 +201,15 @@ Desenho em blocos controlados.
 
 ### 9.2 Randomização e alocação
 
-Ordem de execução balanceada.
+A ordem de execução dos frameworks será balanceada entre os participantes.
 
 ### 9.3 Balanceamento e contrabalanço
 
-Treinamento e tarefas padronizadas.
+Treinamento e tarefas padronizadas para todos os sujeitos.
 
 ### 9.4 Número de grupos e sessões
 
-3 frameworks × 4 tarefas.
+3 frameworks × 4 tarefas por participante.
 
 ---
 
@@ -210,23 +217,27 @@ Treinamento e tarefas padronizadas.
 
 ### 10.1 População-alvo
 
-Desenvolvedores front-end JavaScript.
+Desenvolvedores front-end JavaScript em formação.
 
 ### 10.2 Critérios de inclusão de sujeitos
 
-Conhecimento básico em JS.
+Conhecimento básico em JavaScript e disponibilidade para todas as sessões.
 
 ### 10.3 Critérios de exclusão de sujeitos
 
-Especialistas em apenas um framework.
+Especialistas avançados em apenas um dos frameworks avaliados.
 
 ### 10.4 Tamanho da amostra planejado (por grupo)
 
+Entre 6 e 10 participantes, considerando desenho intra-sujeitos.
+
 ### 10.5 Método de seleção / recrutamento
+
+Convite a estudantes do curso de Engenharia de Software.
 
 ### 10.6 Treinamento e preparação dos sujeitos
 
-Treinamento nivelado.
+Treinamento nivelado introdutório em cada framework antes da execução.
 
 ---
 
@@ -234,17 +245,19 @@ Treinamento nivelado.
 
 ### 11.1 Instrumentos de coleta (questionários, logs, planilhas, etc.)
 
-Logs, cronômetros, SonarQube e surveys.
+Cronômetros, logs de commits, SonarQube e questionários de DX.
 
 ### 11.2 Materiais de suporte (instruções, guias)
 
-Guias e checklists.
+Guias de tarefas, checklist de execução e documentação oficial dos frameworks.
 
 ### 11.3 Procedimento experimental (protocolo – visão passo a passo)
 
-Planejamento → treinamento → execução → coleta → análise.
+Planejamento → treinamento → execução das tarefas → coleta de métricas → análise.
 
 ### 11.4 Plano de piloto (se haverá piloto, escopo e critérios de ajuste)
+
+Será realizado piloto com 1 ou 2 participantes para ajuste do protocolo.
 
 ---
 
@@ -252,17 +265,19 @@ Planejamento → treinamento → execução → coleta → análise.
 
 ### 12.1 Estratégia geral de análise (como responderá às questões)
 
-Comparação estatística entre frameworks.
+Comparação estatística das métricas entre frameworks.
 
 ### 12.2 Métodos estatísticos planejados
 
-ANOVA, testes não paramétricos.
+ANOVA ou testes não paramétricos equivalentes, conforme distribuição dos dados.
 
 ### 12.3 Tratamento de dados faltantes e outliers
 
+Dados faltantes serão descartados; outliers analisados caso a caso.
+
 ### 12.4 Plano de análise para dados qualitativos (se houver)
 
-Análise temática.
+Análise temática das respostas abertas dos questionários.
 
 ---
 
@@ -270,21 +285,23 @@ Análise temática.
 
 ### 13.1 Validade de conclusão
 
-Baixo poder estatístico.
+Risco de baixo poder estatístico mitigado por testes adequados.
 
 ### 13.2 Validade interna
 
-Viés de seleção.
+Viés de seleção mitigado por desenho em blocos.
 
 ### 13.3 Validade de constructo
 
-Limitações das métricas.
+Limitações das métricas mitigadas por uso combinado de indicadores.
 
 ### 13.4 Validade externa
 
-Contexto acadêmico.
+Generalização limitada ao contexto acadêmico.
 
 ### 13.5 Resumo das principais ameaças e estratégias de mitigação
+
+Discussão explícita das limitações no relatório final.
 
 ---
 
@@ -292,11 +309,19 @@ Contexto acadêmico.
 
 ### 14.1 Questões éticas (uso de sujeitos, incentivos, etc.)
 
+Participação voluntária, sem incentivos financeiros.
+
 ### 14.2 Consentimento informado
+
+Consentimento obtido antes da participação.
 
 ### 14.3 Privacidade e proteção de dados
 
+Dados anonimizados e armazenados localmente.
+
 ### 14.4 Aprovações necessárias (comitê de ética, jurídico, DPO, etc.)
+
+Não aplicável ao contexto acadêmico local.
 
 ---
 
@@ -304,11 +329,19 @@ Contexto acadêmico.
 
 ### 15.1 Recursos humanos e papéis
 
+Pesquisador principal e participantes.
+
 ### 15.2 Infraestrutura técnica necessária
+
+Computadores pessoais, IDEs e ferramentas open source.
 
 ### 15.3 Materiais e insumos
 
+Documentação, questionários e ferramentas de análise.
+
 ### 15.4 Orçamento e custos estimados
+
+Sem custos financeiros diretos.
 
 ---
 
@@ -316,9 +349,15 @@ Contexto acadêmico.
 
 ### 16.1 Macrocronograma (até o início da execução)
 
+Planejamento e treinamento ao longo de um semestre.
+
 ### 16.2 Dependências entre atividades
 
+Treinamento deve preceder execução experimental.
+
 ### 16.3 Riscos operacionais e plano de contingência
+
+Reagendamento de sessões em caso de imprevistos.
 
 ---
 
@@ -326,9 +365,15 @@ Contexto acadêmico.
 
 ### 17.1 Papéis e responsabilidades formais
 
+Pesquisador principal responsável por execução e análise.
+
 ### 17.2 Ritos de acompanhamento pré-execução
 
+Revisões semanais do plano.
+
 ### 17.3 Processo de controle de mudanças no plano
+
+Mudanças documentadas e versionadas.
 
 ---
 
@@ -336,9 +381,15 @@ Contexto acadêmico.
 
 ### 18.1 Repositórios e convenções de nomeação
 
+Repositório Git com versionamento semântico.
+
 ### 18.2 Templates e artefatos padrão
 
+Templates de tarefas, questionários e planilhas.
+
 ### 18.3 Plano de empacotamento para replicação futura
+
+Disponibilização pública do material experimental.
 
 ---
 
@@ -346,9 +397,15 @@ Contexto acadêmico.
 
 ### 19.1 Públicos e mensagens-chave pré-execução
 
+Orientador e participantes.
+
 ### 19.2 Canais e frequência de comunicação
 
+Reuniões presenciais e e-mail.
+
 ### 19.3 Pontos de comunicação obrigatórios
+
+Início, ajustes e encerramento do experimento.
 
 ---
 
@@ -356,4 +413,10 @@ Contexto acadêmico.
 
 ### 20.1 Checklist de prontidão (itens que devem estar completos)
 
+- Protocolo definido
+- Participantes recrutados
+- Ferramentas configuradas
+
 ### 20.2 Aprovações finais para iniciar a operação
+
+Aprovação do orientador.
