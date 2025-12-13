@@ -74,25 +74,76 @@ Aqui, qualidade de código será compreendida como um conjunto de atributos rela
 
 ### 3.1 Objetivo geral (Goal template)
 
-Analisar e comparar tecnologias JavaScript front-end quanto à produtividade, qualidade do código e experiência do desenvolvedor, com o propósito de apoiar decisões técnicas baseadas em evidências empíricas, sob a perspectiva de desenvolvedores, em um contexto acadêmico controlado.
-Embora o estudo trate de frameworks JavaScript front-end de forma geral, a avaliação empírica concentra-se em React, Vue e Angular, por representarem as soluções mais amplamente adotadas no ecossistema atual.
+Analisar e comparar frameworks JavaScript front-end quanto à produtividade de desenvolvimento, à qualidade do código produzido e à experiência do desenvolvedor (DX), com o propósito de gerar evidências empíricas que apoiem decisões técnicas fundamentadas, sob a perspectiva de desenvolvedores, em um contexto acadêmico controlado.
+
+Embora o estudo trate frameworks JavaScript front-end de forma geral, a avaliação empírica concentra-se em React, Vue e Angular, por representarem abordagens amplamente adotadas e conceitualmente distintas no ecossistema atual.
 
 ### 3.2 Objetivos específicos
 
-- Medir a produtividade de implementação em cada framework.
-- Avaliar legibilidade e complexidade estrutural do código produzido.
-- Identificar e quantificar ocorrências de code smells.
-- Comparar a curva de aprendizado e a experiência do desenvolvedor (DX).
+- Medir e comparar a produtividade de implementação entre frameworks.
+- Avaliar a qualidade do código produzido segundo a definição desse estudo.
+- Identificar a incidência de problemas recorrentes de design e implementação.
+- Analisar a experiência do desenvolvedor durante o processo de implementação.
+- Investigar possíveis trade-offs entre produtividade, qualidade do código e DX.
 
 ### 3.3 Questões de pesquisa / de negócio
 
-- Q1: Qual framework permite maior produtividade?
-- Q2: Qual framework gera código mais manutenível?
-- Q3: Qual framework apresenta melhor DX inicial?
+As questões de pesquisa foram organizadas em três dimensões: **produtividade**, **qualidade do código** e **experiência do desenvolvedor**.
 
-### 3.4 Métricas associadas (GQM)
+**Produtividade**
 
-Tempo de implementação, LOC, complexidade ciclomática, duplicação de código, número de erros, nota de DX coletada por questionário.
+- **Q1**: Qual framework permite menor tempo total de implementação para tarefas equivalentes?
+- **Q2**: Qual framework apresenta maior variação de produtividade entre participantes?
+- **Q3**: Existe correlação entre experiência prévia do participante e produtividade em cada framework?
+- **Q4**: Existem padrões recorrentes de código ou estruturas obrigatórias que concentram esforço de implementação, caracterizando trechos de código repetitivo ou boilerplate associados a gargalos de produtividade?
+
+**Qualidade do código**
+
+- **Q5**: Qual framework resulta em menor tamanho de código (LOC) para funcionalidades equivalentes?
+- **Q6**: Qual framework apresenta menor complexidade estrutural no código produzido?
+- **Q7**: Qual framework apresenta menor incidência de code smells detectados por análise automatizada?
+- **Q8**: Há relação entre maior produtividade e redução da qualidade do código produzido?
+
+**Experiência do desenvolvedor (DX)**
+
+- **Q9**: Qual framework é percebido como mais fácil de usar durante a implementação inicial?
+- **Q10**: Qual framework apresenta melhor clareza conceitual e organização percebida pelo desenvolvedor?
+- **Q11**: Qual framework gera menor frustração cognitiva durante a resolução das tarefas?
+- **Q12**: Há diferença significativa na experiência geral do desenvolvedor entre os frameworks avaliados?
+
+## 3.4 Métricas associadas (GQM)
+
+As questões de pesquisa são operacionalizadas por meio de métricas quantitativas e qualitativas, alinhadas ao paradigma Goal–Question–Metric (GQM), de modo a permitir análise objetiva, comparável e replicável.
+
+### Métricas de produtividade
+
+Relacionadas às questões **Q1, Q2, Q3 e Q4**:
+
+- Tempo total de implementação por tarefa (em minutos)
+- Tempo por etapa da tarefa (quando aplicável)
+- Desvio padrão do tempo de implementação entre participantes
+- Frequência e extensão de trechos de código repetitivo ou boilerplate
+- Número de arquivos, componentes ou estruturas obrigatórias criadas para cumprir a tarefa
+
+### Métricas de qualidade do código
+
+Relacionadas às questões **Q5, Q6, Q7 e Q8**:
+
+- Linhas de código (LOC)
+- Complexidade estrutural (ex.: complexidade ciclomática)
+- Número de code smells identificados por ferramentas de análise estática
+- Duplicação de código
+- Indicadores de manutenibilidade fornecidos por inspeção automatizada
+
+### Métricas de experiência do desenvolvedor (DX)
+
+Relacionadas às questões **Q9, Q10, Q11 e Q12**:
+
+- Questionário pós-tarefa baseado em escala Likert
+- Avaliação subjetiva de facilidade de uso
+- Avaliação de clareza conceitual e organização do framework
+- Nível de esforço mental percebido
+- Satisfação geral com o processo de desenvolvimento
 
 ---
 
