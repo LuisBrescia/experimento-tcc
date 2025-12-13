@@ -129,11 +129,11 @@ Relacionadas às questões **Q1, Q2, Q3 e Q4**:
 
 Relacionadas às questões **Q5, Q6, Q7 e Q8**:
 
-- Linhas de código (LOC)
-- Complexidade estrutural (ex.: complexidade ciclomática)
-- Número de code smells identificados por ferramentas de análise estática
-- Duplicação de código
-- Indicadores de manutenibilidade fornecidos por inspeção automatizada
+- Linhas de código (Plato)
+- Complexidade estrutural (Plato)
+- Número de code smells identificados por ferramentas de análise estática (SonarQube)
+- Duplicação de código (em % pelo SonarQube)
+- Indicadores de manutenibilidade fornecidos por inspeção automatizada (SonarQube + Plato)
 
 ### Métricas de experiência do desenvolvedor (DX)
 
@@ -346,27 +346,39 @@ Análise temática das respostas abertas dos questionários.
 
 ---
 
-## 13. Avaliação de validade (ameaças e mitigação)
+## 13. Avaliação de validade (ameaças e estratégias de mitigação)
+
+Esta seção apresenta as principais ameaças à validade do experimento e as estratégias adotadas para mitigá-las, considerando limitações inerentes ao desenho experimental, às métricas utilizadas e ao contexto tecnológico avaliado.
 
 ### 13.1 Validade de conclusão
 
-Risco de baixo poder estatístico mitigado por testes adequados.
+Uma ameaça potencial à validade de conclusão está relacionada ao tamanho da amostra, característica comum em experimentos controlados com participantes humanos, o que pode impactar o poder estatístico das análises. Para mitigar esse risco, foram empregados testes estatísticos adequados ao perfil dos dados, complementados por análises descritivas e medidas de dispersão, evitando inferências baseadas exclusivamente em valores médios.
+
+A coleta das métricas seguiu um procedimento padronizado e, sempre que possível, automatizado ao longo do pipeline experimental, reduzindo erros de medição, aumentando a consistência dos dados coletados e fortalecendo a confiabilidade das conclusões obtidas.
 
 ### 13.2 Validade interna
 
-Viés de seleção mitigado por desenho em blocos.
+Entre as principais ameaças consideradas estão o viés de seleção dos participantes, diferenças de experiência prévia com os frameworks e possíveis efeitos de aprendizagem ao longo da execução das tarefas. Essas ameaças foram mitigadas por meio de um desenho experimental controlado, que incluiu definição prévia do escopo, seleção balanceada dos participantes, tarefas funcionalmente equivalentes, ambiente técnico uniforme e instruções padronizadas para todos os participantes.
+
+Além disso, a preparação do ambiente, a execução das tarefas e a coleta das métricas seguiram uma sequência previamente definida, reduzindo a influência de fatores externos não relacionados às tecnologias avaliadas e reforçando a relação entre os tratamentos aplicados e os resultados observados.
 
 ### 13.3 Validade de constructo
 
-Limitações das métricas mitigadas por uso combinado de indicadores.
+O estudo não contempla todas as métricas clássicas utilizadas em Engenharia de Software para mensuração de produtividade e qualidade. Em particular, métricas baseadas em Análise por Pontos de Função — como entradas externas, saídas externas, consultas externas, arquivos lógicos internos e arquivos de interface externa — não foram consideradas, em razão de sua menor adequação a aplicações front-end modernas baseadas em componentes e interfaces reativas.
+
+Adicionalmente, reconhece-se que produtividade, qualidade do código e experiência do desenvolvedor são construtos multifacetados, que não podem ser plenamente capturados por um único indicador. Para reduzir essa limitação, adotou-se um conjunto combinado de métricas objetivas e subjetivas, coletadas de forma sistemática ao longo do pipeline experimental, incluindo cronometragem da execução, análise estática automatizada do código e aplicação de instrumentos padronizados de avaliação de DX.
 
 ### 13.4 Validade externa
 
-Os resultados do experimento são diretamente aplicáveis apenas às tecnologias avaliadas (React, Vue e Angular).
+Os resultados obtidos são diretamente aplicáveis apenas aos frameworks JavaScript avaliados (React, Vue e Angular) e às versões específicas utilizadas durante o experimento. Considerando que tanto os frameworks quanto as linguagens e ferramentas do ecossistema front-end evoluem de forma contínua, alterações em APIs, padrões ou práticas recomendadas podem impactar os resultados caso o estudo seja replicado em versões futuras.
+
+Além disso, o experimento foi conduzido em um ambiente acadêmico controlado, o que pode diferir de contextos industriais caracterizados por bases de código de maior escala, restrições organizacionais e pressões de prazo. Ainda assim, a disponibilização do protocolo experimental, das tarefas, dos scripts de análise e do código-fonte em repositório público favorece a replicação do estudo em outros contextos e contribui para a generalização incremental dos resultados.
 
 ### 13.5 Resumo das principais ameaças e estratégias de mitigação
 
-Discussão explícita das limitações no relatório final.
+Em síntese, as principais ameaças identificadas incluem limitações amostrais, influência da experiência prévia dos participantes, restrições no conjunto de métricas adotadas e a rápida evolução das tecnologias avaliadas. Essas ameaças foram mitigadas por meio de um desenho experimental controlado, padronização do ambiente técnico, uso combinado de métricas quantitativas e qualitativas e transparência na explicitação das limitações do estudo.
+
+As limitações apresentadas não invalidam os resultados, mas delimitam claramente seu escopo de aplicação, alinhando o estudo às boas práticas de pesquisa empírica em Engenharia de Software e preservando a validade das conclusões e a contribuição científica do trabalho.
 
 ---
 
