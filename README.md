@@ -1,12 +1,10 @@
-# Plano Experimental – Benchmark de Frameworks JavaScript Front-end
-
----
+# TCC: Benchmark de Tecnologias Front-end JavaScript sob a Perspectiva da Produtividade, Qualidade de Código e Experiência do Desenvolvedor
 
 ## 1. Identificação básica
 
 ### 1.1 Título do experimento
 
-Avaliação empírica de produtividade, qualidade de código e curva de aprendizado entre frameworks JavaScript front-end.
+Avaliação empírica de produtividade, legibilidade, qualidade de código e curva de aprendizado entre frameworks frontend Javascript.
 
 ### 1.2 ID / código
 
@@ -44,7 +42,9 @@ Trabalho de Conclusão de Curso (TCC) – Engenharia de Software – PUC Minas.
 
 ### 2.1 Descrição do problema / oportunidade
 
-A escolha de frameworks JavaScript para desenvolvimento front-end é frequentemente orientada por popularidade, tendências de mercado ou preferências pessoais, sem o suporte de evidências empíricas comparáveis. Essa ausência de dados dificulta decisões técnicas fundamentadas, especialmente no contexto educacional e em equipes com desenvolvedores em formação.
+A escolha de frameworks JavaScript para desenvolvimento front-end é frequentemente orientada por popularidade, tendências de mercado ou preferências pessoais, sem o suporte de evidências empíricas sólidas relacionadas à produtividade, qualidade do código e experiência do desenvolvedor.
+Embora existam benchmarks técnicos robustos que comparam desempenho em tempo de execução (tempo de renderização, consumo de memória, load time), há também muitas comparações informais em vídeo e posts técnicos — por exemplo, os vídeos populares do Fireship — que comparam produtividade e “quem é melhor” com exemplos superficiais, sem métricas replicáveis.
+Essas comparações informais costumam usar tasks simplificadas que não refletem cenários reais de desenvolvimento e raramente aplicam medidas rigorosas de produtividade ou qualidade de código. Essa lacuna — entre benchmarks de runtime bem estruturados e análises de produtividade raso-superficiais — motiva a realização de um experimento controlado que mensure o desempenho do desenvolvedor (tempo, qualidade do artefato e DX) de forma replicável.
 
 ### 2.2 Contexto organizacional e técnico
 
@@ -52,11 +52,17 @@ O experimento será conduzido em ambiente acadêmico controlado, utilizando fram
 
 ### 2.3 Trabalhos e evidências prévias (internos e externos)
 
-Existem comparações informais amplamente divulgadas em vídeos e artigos técnicos (por exemplo, Fireship), porém com metodologia limitada. A literatura acadêmica ainda apresenta poucos estudos controlados focados em produtividade e qualidade no desenvolvimento front-end.
+Estudos comparativos existentes sobre tecnologias front-end JavaScript concentram-se majoritariamente em benchmarks de desempenho runtime, utilizando aplicações equivalentes para medir tempo de carregamento, consumo de memória e outros indicadores técnicos (por exemplo, JS Web Frameworks Benchmark, análises com Lighthouse e PageSpeed).
+Paralelamente, a Internet contém diversas comparações informais de produtividade e “quem é melhor” apresentadas em vídeos e artigos populares (ex.: Fireship), que muitas vezes não adotam métricas, têm tarefas pouco representativas e não seguem protocolos experimentais reproduzíveis.
+Há também pesquisas baseadas em surveys e preferências declaradas por desenvolvedores, que tratam de satisfação e percepção, mas sem controle experimental. Em resumo: existem resultados técnicos sólidos sobre runtime, e muitos relatos informais sobre produtividade — porém faltam estudos controlados com desenvolvedores humanos que combinem medidas quantitativas (tempo, LOC, complexidade) e qualitativas (DX) de forma replicável.
 
 ### 2.4 Referencial teórico e empírico essencial
 
-Engenharia de Software Empírica, GQM (Goal–Question–Metric), métricas de código-fonte (LOC, complexidade ciclomática), Developer Experience (DX) e estudos comparativos de tecnologias.
+O experimento fundamenta-se nos princípios da Engenharia de Software, com ênfase em experimentos controlados com participantes humanos e no uso do paradigma GQM. Diferentemente de benchmarks tradicionais focados em desempenho e tempo de execução, este estudo adota métricas associadas ao processo de desenvolvimento e ao artefato produzido, sob a perspectiva da produtividade, da qualidade do código e da experiência do desenvolvedor (DX).
+
+Neste trabalho, qualidade de código é compreendida como um conjunto de atributos relacionados à manutenibilidade, legibilidade e estrutura do artefato produzido, mensurados por métricas objetivas de software e inspeção automatizada. Especificamente, são consideradas: tamanho do código (LOC), complexidade estrutural e ocorrências de code smells (o que significa não aderência à boas práticas amplamente aceitas no ecossistema JavaScript).
+
+Dessa forma, o estudo dialoga com trabalhos comparativos existentes sobre tecnologias JavaScript front-end, mas avança ao deslocar o foco do desempenho do software em execução para o desempenho do desenvolvedor durante o processo de implementação.
 
 ---
 
@@ -64,7 +70,8 @@ Engenharia de Software Empírica, GQM (Goal–Question–Metric), métricas de c
 
 ### 3.1 Objetivo geral (Goal template)
 
-Analisar e comparar frameworks JavaScript front-end quanto à produtividade, qualidade do código e experiência do desenvolvedor, com o propósito de apoiar decisões técnicas baseadas em evidências, sob a perspectiva de desenvolvedores, em um contexto acadêmico controlado.
+Analisar e comparar tecnologias JavaScript front-end quanto à produtividade, qualidade do código e experiência do desenvolvedor, com o propósito de apoiar decisões técnicas baseadas em evidências empíricas, sob a perspectiva de desenvolvedores, em um contexto acadêmico controlado.
+Embora o estudo trate de frameworks JavaScript front-end de forma geral, a avaliação empírica concentra-se em React, Vue e Angular, por representarem as soluções mais amplamente adotadas no ecossistema atual.
 
 ### 3.2 Objetivos específicos
 
@@ -148,7 +155,8 @@ Indisponibilidade de participantes ou falhas críticas no ambiente experimental.
 
 ### 7.1 Modelo conceitual do experimento
 
-O framework JavaScript utilizado influencia diretamente a produtividade, a qualidade do código e a experiência do desenvolvedor.
+A tecnologia JavaScript front-end utilizada — seja ela classificada formalmente como framework ou biblioteca — influencia o processo de desenvolvimento, afetando produtividade, qualidade estrutural do código e experiência do desenvolvedor.
+Neste estudo, React é tratado conceitualmente como uma biblioteca, porém analisado experimentalmente em conjunto com Vue e Angular, uma vez que, na prática, é utilizado como solução completa de desenvolvimento front-end em aplicações reais.
 
 ### 7.2 Hipóteses formais (H0, H1)
 
@@ -173,7 +181,9 @@ Desenvolvedores com conhecimento básico em JavaScript e sem especialização pr
 
 ### 8.3 Variáveis independentes (fatores) e seus níveis
 
-Framework JavaScript: React, Vue e Angular.
+Tecnologia JavaScript front-end utilizada no desenvolvimento da tarefa, com os seguintes níveis: React, Vue e Angular.
+
+Apesar das diferenças conceituais — sendo React formalmente uma biblioteca e Vue/Angular frameworks —, todas as tecnologias são consideradas comparáveis do ponto de vista operacional, pois suportam o desenvolvimento completo de interfaces front-end modernas.
 
 ### 8.4 Tratamentos (condições experimentais)
 
@@ -297,7 +307,7 @@ Limitações das métricas mitigadas por uso combinado de indicadores.
 
 ### 13.4 Validade externa
 
-Generalização limitada ao contexto acadêmico.
+Os resultados do experimento são diretamente aplicáveis apenas às tecnologias avaliadas (React, Vue e Angular).
 
 ### 13.5 Resumo das principais ameaças e estratégias de mitigação
 
