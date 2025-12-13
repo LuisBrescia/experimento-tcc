@@ -1,233 +1,359 @@
-# Proposta de TCC – Benchmark de frameworks JavaScript
+## 1. Identificação básica
 
-| Item                       | Informação                                                                                                |
-| -------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Título Provisório          | **Avaliação de Produtividade entre Frameworks JavaScript: Um Estudo Empírico Quantitativo e Qualitativo** |
-| Autor                      | _Luís Felipe Teixeira Dias Brescia_                                                                       |
-| Curso                      | _Engenharia de Software_                                                                                  |
-| Instituição                | _Pontíficia Universiade Católica de Minas Gerais_                                                         |
-| Orientador(a)              | _Danilo de Quadros Maia Filho_                                                                            |
-| Data Prevista de Conclusão | _[12/2025]_                                                                                               |
-| Natureza do Trabalho       | Trabalho de Conclusão de Curso (TCC)                                                                      |
-
-## Contexto
-
-O ecossistema JavaScript tornou-se um dos mais expressivos e dinâmicos do desenvolvimento web moderno. Atualmente, existe uma grande variedade de frameworks e bibliotecas dedicadas a resolver problemas semelhantes com abordagens diferentes — React, Vue.js, Angular, Svelte, entre outros. Essa diversidade trouxe versatilidade ao mercado, mas também gerou um ambiente altamente polarizado, onde comunidades e preferências ideológicas frequentemente influenciam decisões técnicas.
-
-Discussões sobre “qual framework é melhor” são comuns, mas raramente baseadas em medições reais e comparativas. Na prática, muitos materiais se limitam a exemplos simples e análises superficiais, tornando o processo decisório mais dependente de popularidade, boca a boca ou percepção subjetiva do que de dados concretos. Esse cenário se torna ainda mais crítico quando escolhas tecnológicas são tomadas por pessoas sem experiência com desenvolvimento, resultando em decisões arriscadas para projetos de médio e longo prazo.
-
-## Problema
-
-Embora existam análises comparativas e vídeos ilustrativos — como o popular _"I built the same app 10 times // Which JS Framework is best?"_ (Fireship), a maioria deles carece de profundidade metodológica. Falta no meio acadêmico e profissional **um benchmark estruturado, sistemático e replicável** que avalie produtividade, curva de aprendizado e qualidade de código gerado em diferentes frameworks JavaScript.
-
-Sem métricas reais, a decisão sobre qual framework utilizar tende a ser:
-
-- baseada em hype e marketing;
-- guiada por opinião e fanbase;
-- determinada por familiaridade e não por adequação técnica;
-- adotada por influência e não por evidência.
-
-Portanto, existe uma lacuna clara: **não há uma comparação científica robusta, com dados mensuráveis e repetíveis, que permita afirmar qual framework entrega maior produtividade em determinado contexto.**
-
-### Tema
-
-Avaliação comparativa empírica de produtividade, qualidade de código e curva de aprendizado entre os principais frameworks front-end JavaScript modernos (e.g., React, Vue.js, Angular).
-
-### Hipótese
-
-Existe uma diferença estatisticamente significativa na produtividade, na manutenibilidade do código e na curva de aprendizado inicial entre frameworks JavaScript populares, sugerindo que a escolha baseada apenas no market share pode ser subótima para projetos específicos.
-
-### Objetivo Geral
-
-Estabelecer uma comparação quantitativa e qualitativa do processo de desenvolvimento, da qualidade do código gerado e da experiência do desenvolvedor (DX) ao implementar tarefas equivalentes em frameworks JavaScript selecionados, fornecendo um guia de decisão baseado em dados.
-
-## Objetivos Específicos e Detalhamento da Metodologia
-
-1.  **Medir a Produtividade de Implementação:** Implementar um conjunto de tarefas de complexidade progressiva (e.g., componente estático, componente com estado e requisição, componente com roteamento e manipulação de estado complexo) em cada framework por desenvolvedores com o mesmo nível de proficiência inicial no framework.
-2.  **Avaliar a Legibilidade e Complexidade Estrutural do Código Gerado:** Utilizar ferramentas de análise estática (e.g., SonarQube, linters de complexidade) para obter métricas de manutenibilidade e complexidade.
-3.  **Identificar e Quantificar Code Smells:** Aplicar ferramentas de linting e análise de qualidade de código para detectar e contar a ocorrência de code smells comuns no desenvolvimento front-end.
-4.  **Comparar a Curva de Aprendizado e a Experiência do Desenvolvedor (DX):** Aplicar questionários padronizados (surveys) e registrar o desempenho de desenvolvedores iniciantes no framework durante a execução das tarefas.
-
-# Modelo GQM (Goal-Question-Metric)
-
-### 1. Medir Produtividade de Implementação
-
-- **Pergunta 1.1:** Quanto tempo é despendido na implementação da tarefa?
-  - **Métricas:**
-    - Tempo Total de Implementação (min)
-    - Tempo de Debug (min)
-- **Pergunta 1.2:** Qual a economia ou dispêndio de código para realizar a tarefa?
-  - **Métricas:**
-    - LOC (Lines of Code)
-    - Funções Criadas (Contagem)
-- **Pergunta 1.3:** Quão custosa é a correção de erros na execução?
-  - **Métricas:**
-    - Total de Erros Reportados (Contagem)
-    - Tempo de Correção (min)
-
-## 2. Avaliar Legibilidade e Complexidade Estrutural
-
-- **Pergunta 2.1:** Quão difícil é a compreensão do código gerado por um terceiro?
-  - **Métricas:**
-    - Índice de Legibilidade/Manutenibilidade (Pontuação)
-    - Métrica de Aninhamento (Nesting Depth)
-- **Pergunta 2.2:** Quão grande é a dependência de pacotes externos?
-  - **Métricas:**
-    - Contagem de Dependências Externas
-    - Peso Total das Dependências (KB/MB)
-- **Pergunta 2.3:** Quão aderente o código está aos padrões idiomáticos do framework?
-  - **Métricas:**
-    - Aderência ao Estilo (Linting Score)
-    - Violações de Estilo (Contagem)
-
-## 3. Identificar e Quantificar Code Smells
+### 1.1 Título do experimento
 
-- **Pergunta 3.1:** Qual o grau de repetição lógica no código?
-  - **Métricas:**
-    - Percentual de Duplicação de Código (%)
-- **Pergunta 3.2:** Qual a complexidade das unidades de código (componentes/funções)?
-  - **Métricas:**
-    - Complexidade Ciclomática Média
-    - Funções Acima do Limite (Contagem)
-- **Pergunta 3.3:** O código apresenta acoplamento excessivo ou baixa coesão?
-  - **Métricas:**
-    - Coesão e Acoplamento (Metrics Score)
+Avaliação empírica de produtividade, qualidade de código e curva de aprendizado entre frameworks JavaScript front-end.
 
-## 4. Comparar Curva de Aprendizado e DX (Developer Experience)
+### 1.2 ID / código
 
-- **Pergunta 4.1:** Qual o tempo inicial para alcançar a proficiência mínima?
-  - **Métricas:**
-    - Tempo para Completar Tarefa Inicial (min)
-    - Dúvidas Registradas (Contagem)
-- **Pergunta 4.2:** Qual o custo inicial de adaptação e resolução de problemas?
-  - **Métricas:**
-    - Erros Iniciais Críticos (Contagem)
-    - Tempo de Busca de Solução (Help Seeking Time - min)
-- **Pergunta 4.3:** Qual a avaliação subjetiva da experiência de desenvolvimento?
-  - **Métricas:**
-    - Nota de Usabilidade (0-10)
-    - Dificuldades Reportadas (Contagem/Qualitativa)
+2025-2-TCC-1-001
 
-## Tabela de Métricas Detalhada
+### 1.3 Versão do documento e histórico de revisão
 
-| Métrica                                     | Descrição                                                                                | Unidade de Medida                  |
-| :------------------------------------------ | :--------------------------------------------------------------------------------------- | :--------------------------------- |
-| **Tempo Total de Implementação**            | Tempo gasto desde o início até a conclusão e validação da tarefa.                        | Minutos (min)                      |
-| **Arquivos Modificados**                    | Quantidade de arquivos alterados ou criados para a tarefa.                               | Contagem                           |
-| **LOC**                                     | Total de linhas de código não-comentário/não-vazias.                                     | Linhas                             |
-| **Complexidade Ciclomática**                | Medida do número de caminhos de execução independentes em um componente/função.          | Pontuação (Número de Ramificações) |
-| **Nesting Depth**                           | Níveis máximos de aninhamento de estruturas de controle.                                 | Níveis                             |
-| **Índice de Legibilidade/Manutenibilidade** | Pontuação composta que avalia legibilidade, complexidade e duplicação (e.g., SonarQube). | Pontuação (0-100)                  |
-| **Percentual de Duplicação**                | Razão entre linhas duplicadas e LOC total.                                               | Percentual (%)                     |
-| **Funções Acima do Limite**                 | Funções ou componentes com tamanho ou complexidade acima de um limite pré-definido.      | Contagem                           |
-| **Contagem de Dependências**                | Número de pacotes de terceiros utilizados no projeto.                                    | Contagem                           |
-| **Peso das Dependências**                   | Tamanho agregado dos pacotes de terceiros instalados.                                    | KB/MB                              |
-| **Nota de Usabilidade (DX)**                | Avaliação pessoal do desenvolvedor sobre a facilidade de uso e a experiência geral.      | Nota 0-10 (ou Escala Likert)       |
-| **Dificuldades Reportadas**                 | Problemas e obstáculos mencionados ativamente pelo desenvolvedor durante a tarefa.       | Contagem                           |
+| Data       | Versão | Descrição                                              | Autor                             |
+| ---------- | ------ | ------------------------------------------------------ | --------------------------------- |
+| 2025-12-08 | 1.0    | Versão inicial do documento                            | Luís Felipe Teixeira Dias Brescia |
+| 2025-12-13 | 2.0    | Formatação com novo template, revisão e ajustes finais | Luís Felipe Teixeira Dias Brescia |
 
-## Variáveis do Estudo
+**Versão atual: v2.0**
 
-| Variável                 | Tipo         | Descrição                    | Forma de Medição               |
-| ------------------------ | ------------ | ---------------------------- | ------------------------------ |
-| Framework                | Independente | Tecnologia utilizada         | React / Vue / Angular          |
-| Tempo de Desenvolvimento | Dependente   | Mede produtividade em tempo  | Cronometragem total por tarefa |
-| LOC                      | Dependente   | Linhas efetivas de código    | Contagem automática            |
-| Erros                    | Dependente   | Falhas encontradas           | Alertas, falhas e linter       |
-| Complexidade Ciclomática | Dependente   | Profundidade de fluxo lógico | Ferramentas estáticas          |
-| Duplicação de Código     | Dependente   | Código repetido (%)          | SonarQube / análise estática   |
-| Nota DX                  | Dependente   | Experiência subjetiva        | Escala Likert (0–10)           |
+### 1.4 Datas (criação, última atualização)
 
-## Fatores, Tratamentos e Combinações
+- Criação: 2025-12-08
+- Última atualização: 2025-12-13
 
-### Fatores
+### 1.5 Autores (nome, área, contato)
 
-| Fator                   | Descrição                         |
-| ----------------------- | --------------------------------- |
-| Framework               | Tecnologia usada no front-end     |
-| Tipo de Tarefa          | Nível progressivo de complexidade |
-| Perfil do Desenvolvedor | Mesmo nível de proficiência base  |
+Luís Felipe Teixeira Dias Brescia, Engenharia de Software, [luisfelipebrescia@gmail.com](mailto:luisfelipebrescia@gmail.com)
 
-### Tratamentos
+### 1.6 Responsável principal (PI / dono do experimento)
 
-| Fator         | Tratamentos Aplicados                                  |
-| ------------- | ------------------------------------------------------ |
-| Framework     | React · Vue · Angular                                  |
-| Tarefa        | Estática · CRUD simples · CRUD com API · Estado Global |
-| Desenvolvedor | 1 desenvolvedor treinado igualmente para todos         |
+Luís Felipe Teixeira Dias Brescia.
 
-### Combinação Experimental
+### 1.7 Projeto / produto / iniciativa relacionada
 
-| Framework | Tarefa    | Execução |
-| --------- | --------- | -------- |
-| React     | 4 tarefas | R1–R4    |
-| Vue       | 4 tarefas | V1–V4    |
-| Angular   | 4 tarefas | A1–A4    |
+Trabalho de Conclusão de Curso (TCC) – Engenharia de Software – PUC Minas.
 
-Total: **12 execuções controladas**
+---
 
-## Fluxograma do Experimento e Procedimento Metodológico
+## 2. Contexto e problema
 
-Para garantir reprodutibilidade e rastreabilidade experimental, o fluxo operacional do estudo segue etapas claramente definidas, desde o planejamento até a publicação dos resultados.
-Este fluxograma descreve a sequência metodológica adotada, incluindo instrumentos, coletas, participantes, métricas, variáveis analisadas e responsáveis (stakeholders).
+### 2.1 Descrição do problema / oportunidade
 
-![Fluxograma do Experimento](fluxograma.svg)
+A escolha de frameworks JavaScript é frequentemente guiada por popularidade e opinião subjetiva, sem base empírica sólida sobre produtividade, qualidade de código e curva de aprendizado.
 
-## Ameaças à Validade do Experimento
+### 2.2 Contexto organizacional e técnico
 
-### 1. Validade Interna
+Ambiente acadêmico, com foco em desenvolvimento front-end web utilizando frameworks JavaScript modernos (React, Vue e Angular), IDEs padronizadas e ferramentas de análise estática.
 
-Refere-se à garantia de que as diferenças observadas são causadas exclusivamente pelos frameworks selecionados.
+### 2.3 Trabalhos e evidências prévias (internos e externos)
 
-**Riscos identificados:**
+Vídeos comparativos populares (ex.: Fireship) e estudos empíricos limitados na literatura acadêmica sobre produtividade em frameworks front-end.
 
-- Proficiência desigual dos participantes por familiaridade prévia com algum framework
-- Diferenças no tempo de estudo/treinamento antes da execução
-- Ambiente de execução pode influenciar produtividade (máquina, IDE, extensões)
+### 2.4 Referencial teórico e empírico essencial
 
-**Mitigação:**
-Treinamento nivelado, orientação padronizada, ambiente controlado e checklist antes da coleta.
+Engenharia de Software Empírica, GQM (Goal–Question–Metric), métricas de código (LOC, complexidade ciclomática), DX e estudos comparativos de frameworks.
 
-### 2. Validade Externa
+---
 
-Relação entre o experimento e sua capacidade de generalização para o mundo real.
+## 3. Objetivos e questões (Goal / Question / Metric)
 
-**Riscos identificados:**
+### 3.1 Objetivo geral (Goal template)
 
-- Tarefas propostas podem não representar cenários reais de produção
-- Frameworks escolhidos podem não refletir todo o ecossistema JS
-- Número reduzido de participantes reduz força estatística da generalização
+Analisar e comparar frameworks JavaScript front-end quanto à produtividade, qualidade do código e experiência do desenvolvedor, com o propósito de apoiar decisões técnicas baseadas em evidências, sob a perspectiva de desenvolvedores, em um contexto acadêmico controlado.
 
-**Mitigação:**
-Tarefas com maior complexidade, frameworks amplamente utilizados, recrutamento de mais participantes.
+### 3.2 Objetivos específicos
 
-### 3. Validade de Construção
+- Medir produtividade de implementação.
+- Avaliar legibilidade e complexidade estrutural.
+- Identificar e quantificar code smells.
+- Comparar curva de aprendizado e DX.
 
-Confiabilidade das métricas escolhidas para mensurar produtividade, qualidade e DX.
+### 3.3 Questões de pesquisa / de negócio
 
-**Riscos identificados:**
+- Q1: Qual framework permite maior produtividade?
+- Q2: Qual gera código mais manutenível?
+- Q3: Qual apresenta melhor DX inicial?
 
-- LOC pode não refletir esforço cognitivo real
-- SonarQube pode ignorar nuances semânticas da qualidade do código
-- Questionários subjetivos podem introduzir vieses cognitivos
+### 3.4 Métricas associadas (GQM)
 
-**Mitigação:**
-Múltiplas métricas trianguladas — quantitativas + qualitativas + self-report.
+Tempo de implementação, LOC, complexidade ciclomática, duplicação de código, número de erros, nota DX.
 
-### 4. Validade de Conclusão
+---
 
-Relaciona-se a quão sólidas são as inferências estatísticas feitas a partir dos dados.
+## 4. Escopo e contexto do experimento
 
-**Riscos identificados:**
+### 4.1 Escopo funcional / de processo (incluído e excluído)
 
-- Amostra pequena → baixo poder estatístico
-- Variabilidade alta entre participantes
-- Falta de testes estatísticos adequados
+Inclui implementação de tarefas front-end equivalentes. Exclui cenários de produção em larga escala.
 
-**Mitigação:**
-Uso de testes estatísticos paramétricos/ não paramétricos, IC95%, análise de variância.
+### 4.2 Contexto do estudo (tipo de organização, projeto, experiência)
 
-## Contribuições Esperadas
+Projeto acadêmico com desenvolvedores de perfil similar e treinamento nivelado.
 
-- **Científica:** Fornecer um estudo empírico e replicável que quantifica as diferenças entre frameworks em aspectos de produtividade e qualidade de código, servindo como base para futuras pesquisas em Engenharia de Software.
-- **Prática:** Oferecer um guia técnico baseado em dados para auxiliar líderes de projeto e arquitetos de software na tomada de decisão sobre a escolha de frameworks, indo além da popularidade.
-- **Acadêmica:** avanço na discussão sobre produtividade e engenharia de software front-end.
+### 4.3 Premissas
+
+Ambiente estável, ferramentas disponíveis e treinamento equivalente.
+
+### 4.4 Restrições
+
+Tempo limitado e número reduzido de participantes.
+
+### 4.5 Limitações previstas
+
+Generalização limitada ao contexto acadêmico.
+
+---
+
+## 5. Stakeholders e impacto esperado
+
+### 5.1 Stakeholders principais
+
+Estudantes, orientador, comunidade acadêmica e desenvolvedores.
+
+### 5.2 Interesses e expectativas dos stakeholders
+
+Obter evidências objetivas para apoiar decisões técnicas.
+
+### 5.3 Impactos potenciais no processo / produto
+
+Impacto mínimo, restrito ao esforço experimental.
+
+---
+
+## 6. Riscos de alto nível, premissas e critérios de sucesso
+
+### 6.1 Riscos de alto nível (negócio, técnicos, etc.)
+
+Viés de proficiência e limitações estatísticas.
+
+### 6.2 Critérios de sucesso globais (go / no-go)
+
+Coleta completa de dados e análises estatísticas válidas.
+
+### 6.3 Critérios de parada antecipada (pré-execução)
+
+Indisponibilidade de participantes ou ambiente.
+
+---
+
+## 7. Modelo conceitual e hipóteses
+
+### 7.1 Modelo conceitual do experimento
+
+Framework influencia produtividade, qualidade e DX.
+
+### 7.2 Hipóteses formais (H0, H1)
+
+H0: Não há diferença significativa entre frameworks.
+H1: Há diferença estatisticamente significativa.
+
+### 7.3 Nível de significância e considerações de poder
+
+α = 0,05; poder limitado pelo tamanho da amostra.
+
+---
+
+## 8. Variáveis, fatores, tratamentos e objetos de estudo
+
+### 8.1 Objetos de estudo
+
+Tarefas front-end equivalentes.
+
+### 8.2 Sujeitos / participantes (visão geral)
+
+Desenvolvedores com proficiência base semelhante.
+
+### 8.3 Variáveis independentes (fatores) e seus níveis
+
+Framework: React, Vue, Angular.
+
+### 8.4 Tratamentos (condições experimentais)
+
+Execução das mesmas tarefas em cada framework.
+
+### 8.5 Variáveis dependentes (respostas)
+
+Tempo, LOC, erros, complexidade, DX.
+
+### 8.6 Variáveis de controle / bloqueio
+
+Ambiente, tarefas e treinamento.
+
+### 8.7 Possíveis variáveis de confusão conhecidas
+
+Experiência prévia e motivação.
+
+---
+
+## 9. Desenho experimental
+
+### 9.1 Tipo de desenho (completamente randomizado, blocos, fatorial, etc.)
+
+Desenho em blocos controlados.
+
+### 9.2 Randomização e alocação
+
+Ordem de execução balanceada.
+
+### 9.3 Balanceamento e contrabalanço
+
+Treinamento e tarefas padronizadas.
+
+### 9.4 Número de grupos e sessões
+
+3 frameworks × 4 tarefas.
+
+---
+
+## 10. População, sujeitos e amostragem
+
+### 10.1 População-alvo
+
+Desenvolvedores front-end JavaScript.
+
+### 10.2 Critérios de inclusão de sujeitos
+
+Conhecimento básico em JS.
+
+### 10.3 Critérios de exclusão de sujeitos
+
+Especialistas em apenas um framework.
+
+### 10.4 Tamanho da amostra planejado (por grupo)
+
+### 10.5 Método de seleção / recrutamento
+
+### 10.6 Treinamento e preparação dos sujeitos
+
+Treinamento nivelado.
+
+---
+
+## 11. Instrumentação e protocolo operacional
+
+### 11.1 Instrumentos de coleta (questionários, logs, planilhas, etc.)
+
+Logs, cronômetros, SonarQube e surveys.
+
+### 11.2 Materiais de suporte (instruções, guias)
+
+Guias e checklists.
+
+### 11.3 Procedimento experimental (protocolo – visão passo a passo)
+
+Planejamento → treinamento → execução → coleta → análise.
+
+### 11.4 Plano de piloto (se haverá piloto, escopo e critérios de ajuste)
+
+---
+
+## 12. Plano de análise de dados (pré-execução)
+
+### 12.1 Estratégia geral de análise (como responderá às questões)
+
+Comparação estatística entre frameworks.
+
+### 12.2 Métodos estatísticos planejados
+
+ANOVA, testes não paramétricos.
+
+### 12.3 Tratamento de dados faltantes e outliers
+
+### 12.4 Plano de análise para dados qualitativos (se houver)
+
+Análise temática.
+
+---
+
+## 13. Avaliação de validade (ameaças e mitigação)
+
+### 13.1 Validade de conclusão
+
+Baixo poder estatístico.
+
+### 13.2 Validade interna
+
+Viés de seleção.
+
+### 13.3 Validade de constructo
+
+Limitações das métricas.
+
+### 13.4 Validade externa
+
+Contexto acadêmico.
+
+### 13.5 Resumo das principais ameaças e estratégias de mitigação
+
+---
+
+## 14. Ética, privacidade e conformidade
+
+### 14.1 Questões éticas (uso de sujeitos, incentivos, etc.)
+
+### 14.2 Consentimento informado
+
+### 14.3 Privacidade e proteção de dados
+
+### 14.4 Aprovações necessárias (comitê de ética, jurídico, DPO, etc.)
+
+---
+
+## 15. Recursos, infraestrutura e orçamento
+
+### 15.1 Recursos humanos e papéis
+
+### 15.2 Infraestrutura técnica necessária
+
+### 15.3 Materiais e insumos
+
+### 15.4 Orçamento e custos estimados
+
+---
+
+## 16. Cronograma, marcos e riscos operacionais
+
+### 16.1 Macrocronograma (até o início da execução)
+
+### 16.2 Dependências entre atividades
+
+### 16.3 Riscos operacionais e plano de contingência
+
+---
+
+## 17. Governança do experimento
+
+### 17.1 Papéis e responsabilidades formais
+
+### 17.2 Ritos de acompanhamento pré-execução
+
+### 17.3 Processo de controle de mudanças no plano
+
+---
+
+## 18. Plano de documentação e reprodutibilidade
+
+### 18.1 Repositórios e convenções de nomeação
+
+### 18.2 Templates e artefatos padrão
+
+### 18.3 Plano de empacotamento para replicação futura
+
+---
+
+## 19. Plano de comunicação
+
+### 19.1 Públicos e mensagens-chave pré-execução
+
+### 19.2 Canais e frequência de comunicação
+
+### 19.3 Pontos de comunicação obrigatórios
+
+---
+
+## 20. Critérios de prontidão para execução (Definition of Ready)
+
+### 20.1 Checklist de prontidão (itens que devem estar completos)
+
+### 20.2 Aprovações finais para iniciar a operação
