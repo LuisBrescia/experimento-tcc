@@ -555,6 +555,8 @@ Em síntese, as principais ameaças identificadas incluem limitações amostrais
 
 As limitações apresentadas não invalidam os resultados, mas delimitam claramente seu escopo de aplicação, alinhando o estudo às boas práticas de pesquisa empírica em Engenharia de Software e preservando a validade das conclusões e a contribuição científica do trabalho.
 
+Há um vídeo sobre essa seção: [clique aqui para assistir](https://youtu.be/22epmlAfJ0U)!
+
 ---
 
 ## 14. Ética, privacidade e conformidade
